@@ -32,6 +32,7 @@
   <meta name="twitter:title" content="Einstein Math — Cosmic Number Adventures!" />
   <meta name="twitter:description" content="Cosmic comic-book math adventures for ages 5 to 10. Einstein teaches, your explorer learns beside him, with read-aloud missions and progress tracking." />
   <meta name="twitter:image" content="https://avinashpeyyety.github.io/einstein-math/assets/og-image.jpg?v=1" />
+  <link rel="stylesheet" href="css/theme.css" />
   <link rel="stylesheet" href="css/comic.css" />
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
 </head>
@@ -108,40 +109,79 @@
       </div>
 
       <div class="comic-panel labs-hub-panel">
-        <h2 class="panel-title">🧪 Explore Einstein&rsquo;s Labs</h2>
+        <div class="wing-head">
+          <div>
+            <span class="wing-kicker">Explorer Wing · Ages 5–12</span>
+            <h2 class="panel-title" style="margin:0;">Explore Einstein&rsquo;s Labs</h2>
+          </div>
+          <a class="atlas-home-pill" href="dev-jokes/index.html" title="Dev's Joke Galaxy — math &amp; space jokes">🪐 Joke Galaxy →</a>
+        </div>
         <div class="labs-grid">
-          <div class="lab-card" style="border-top-color:#FF6B35;">
-            <h3>🔢 Math Lab</h3>
-            <p>125 playable missions across ages 5–12: counting, fractions, decimals, geometry, ratios &amp; equations.</p>
+          <div class="lab-card lab-math">
+            <div class="lab-banner">
+              <span class="lab-icon">🔢</span>
+              <span class="lab-badge">125 Missions</span>
+            </div>
+            <div class="lab-body">
+              <h3>Math Lab</h3>
+              <p>Counting, fractions, decimals, geometry, ratios &amp; equations with Einstein coaching beside you.</p>
+            </div>
             <button type="button" class="btn btn-primary btn-sm" id="btn-open-math">Open Math Lab</button>
           </div>
-          <div class="lab-card" style="border-top-color:#A78BFA;">
-            <h3>⚛️ Physics Lab</h3>
-            <p>Interactive canvas sims: push &amp; pull carts, sink-or-float tanks, friction ramps, levers &amp; pulleys.</p>
+          <div class="lab-card lab-physics">
+            <div class="lab-banner">
+              <span class="lab-icon">⚛️</span>
+              <span class="lab-badge">Canvas Sims</span>
+            </div>
+            <div class="lab-body">
+              <h3>Physics Lab</h3>
+              <p>Hands-on labs: push &amp; pull carts, sink-or-float tanks, friction ramps, levers &amp; pulleys.</p>
+            </div>
             <button type="button" class="btn btn-cyan btn-sm" id="btn-open-physics">Open Physics Lab</button>
           </div>
-          <div class="lab-card" style="border-top-color:#FFE66D;">
-            <h3>⚡ Fact Arcade</h3>
-            <p>60-second arithmetic sprints with combo streaks, instant feedback, and personal bests.</p>
-            <button type="button" class="btn btn-cyan btn-sm" id="btn-open-arcade">Open Fact Arcade</button>
+          <div class="lab-card lab-arcade">
+            <div class="lab-banner">
+              <span class="lab-icon">⚡</span>
+              <span class="lab-badge">60s Sprints</span>
+            </div>
+            <div class="lab-body">
+              <h3>Fact Arcade</h3>
+              <p>Fast arithmetic sprints with combo streaks, instant feedback, and personal bests.</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-open-arcade">Open Fact Arcade</button>
           </div>
-          <div class="lab-card" style="border-top-color:#7C5CFF;">
-            <h3>🔭 Space Lab</h3>
-            <p>3D solar system, historic rocket liftoffs, Falcon 9 &amp; Starship catches, ISS orbit &amp; star lifecycles.</p>
-            <button type="button" class="btn btn-cyan btn-sm" id="btn-open-space">Open Space Lab</button>
+          <div class="lab-card lab-space">
+            <div class="lab-banner">
+              <span class="lab-icon">🔭</span>
+              <span class="lab-badge">3D Observatory</span>
+            </div>
+            <div class="lab-body">
+              <h3>Space Lab</h3>
+              <p>3D solar system, historic rocket liftoffs, Falcon 9 &amp; Starship catches, ISS &amp; star lifecycles.</p>
+            </div>
+            <button type="button" class="btn btn-space btn-sm" id="btn-open-space">Open Space Lab</button>
           </div>
-          <div class="lab-card lab-card-datalab" style="border-top-color:#E8892F;">
-            <h3>🗄️ Data Lab</h3>
-            <p>Calm, step-by-step interactive lab: voice walkthroughs, visual explorers &amp; real PostgreSQL 18 (WASM) — from Day-1 SQL to Agentic AI Data Systems.</p>
+        </div>
+
+        <div class="studio-wing-card lab-card-datalab">
+          <div class="studio-wing-copy">
+            <span class="wing-kicker studio-kicker">Studio Wing · Older Explorers &amp; Adults</span>
+            <h3>🗄️ Data Lab — From Day-1 SQL to Agentic AI</h3>
+            <p>Calm, step-by-step interactive sketchbook with narrated walkthroughs, visual explorers &amp; real PostgreSQL 18 (WASM) running locally in your browser.</p>
             <div id="home-datalab-slot"></div>
-            <button type="button" class="btn btn-cyan btn-sm" id="btn-open-data-lab">Explore Data Lab Hub</button>
+          </div>
+          <div class="studio-wing-cta">
+            <button type="button" class="btn btn-data btn-sm" id="btn-open-data-lab">Explore Data Lab Hub →</button>
           </div>
         </div>
       </div>
 
-      <div class="comic-panel">
-        <h2 class="panel-title">How it works</h2>
-        <ul class="steps-list">
+      <details class="comic-panel parent-drawer">
+        <summary class="parent-drawer-summary">
+          <span>👨‍👩‍👧 For Parents &amp; Teachers — How Einstein Math Works</span>
+          <span class="drawer-hint">Tap to expand</span>
+        </summary>
+        <ul class="steps-list" style="margin-top:0.85rem;">
           <li>Create a named explorer and pick an age track (5–6, 7–8, or 9–10)</li>
           <li>Quick cosmic warm-up (diagnostic) — no pressure!</li>
           <li>Mission Map: explain → example → practice → check across ~28–30 lessons per track</li>
@@ -151,7 +191,7 @@
           <li><strong>Install / offline</strong> — after one online visit, Chromium can install this PWA; play offline from the cache</li>
           <li><strong>Multi-device</strong> — export all profiles on Progress, import on another device (merge or replace) until real sync exists</li>
         </ul>
-      </div>
+      </details>
     </section>
 
     <!-- DIAGNOSTIC -->
@@ -387,7 +427,7 @@
     </div>
 
     <footer class="site-footer">
-      Einstein Math · Ages 5–12 · v2.6.32 · Progress stays on your device (no accounts) · Installable / offline after first visit
+      Einstein Math · Ages 5–12 · v2.7.0 · Progress stays on your device (no accounts) · Installable / offline after first visit
     </footer>
   </div>
 

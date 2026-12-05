@@ -1,35 +1,39 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dev's Joke Galaxy</title>
+<title>Dev's Joke Galaxy — Einstein Math</title>
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../css/theme.css" />
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:"Comic Sans MS","Trebuchet MS",sans-serif;background:#f4e07a;color:#5c3317;overflow-x:hidden}
+body{margin:0;font-family:var(--atlas-font-body,'Nunito',sans-serif);background-color:var(--atlas-paper,#FAF3E3);background-image:radial-gradient(ellipse 80% 35% at 50% 0%,rgba(242,183,5,.16),transparent 65%),radial-gradient(circle,var(--atlas-halftone,rgba(30,32,51,.055)) 1px,transparent 1.1px);background-size:100% 100%,10px 10px;color:var(--atlas-ink,#1E2033);overflow-x:hidden}
 #stars{position:fixed;inset:0;z-index:-1}
 .star{position:absolute;border-radius:50%;animation:tw 2s infinite alternate}
 @keyframes tw{from{opacity:.25}to{opacity:.9}}
-header{text-align:center;padding:24px}
-h1{font-size:clamp(2rem,6vw,3.5rem);margin:.2em;color:#c47a00;text-shadow:3px 3px #c45a12}
-.top{font-size:1.3rem;color:#1a4a8a;font-weight:bold}
-button{font-family:inherit;font-size:1.4rem;border:0;border-radius:40px;padding:16px 32px;min-height:52px;cursor:pointer;margin:6px;font-weight:bold;box-shadow:0 5px 0 rgba(92,51,23,.35);transition:transform .1s}
-button:active{transform:translateY(3px)}
-.all{background:#1aa6a0;color:#5c3317}
-.stop{background:#d62828;color:#f3e6a8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;padding:20px;max-width:1200px;margin:auto}
-.card{border-radius:28px;padding:20px;color:#5c3317;text-align:center;transition:transform .3s,box-shadow .3s;border:5px solid transparent}
-.card.active{transform:scale(1.04);border-color:#e6b800;box-shadow:0 0 40px #e6b800}
-.card svg{width:100%;max-width:240px;height:180px;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
-.setup{font-size:1.5rem;font-weight:bold;min-height:3.2em}
-.punch{font-size:1.5rem;color:#d62828;font-weight:bold;min-height:2em;opacity:0;transform:scale(.3)}
-.punch.show{animation:pop .6s forwards}
-@keyframes pop{70%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}
-.play{background:#2e6de6;color:#f3e6a8;font-size:1.6rem}
-.reveal{background:#e6b800;color:#5c3317}
+header{text-align:center;padding:20px 20px 16px;max-width:1060px;margin:0 auto}
+.nav-row{display:flex;justify-content:flex-start;margin-bottom:8px}
+h1{font-family:var(--atlas-font-comic,'Bangers',Impact,sans-serif);letter-spacing:.04em;font-weight:400;font-size:clamp(2.2rem,6vw,3.4rem);margin:.15em 0;color:var(--atlas-ink,#1E2033);text-shadow:3px 3px 0 var(--atlas-gold,#F2B705)}
+.top{font-size:1.1rem;color:var(--atlas-muted,#5C6078);font-weight:700;margin-bottom:10px}
+button{font-family:var(--atlas-font-display,'Fredoka',sans-serif);font-size:1.05rem;border:2.5px solid var(--atlas-ink,#1E2033);border-radius:12px;padding:11px 22px;min-height:46px;cursor:pointer;margin:6px;font-weight:700;box-shadow:3px 3px 0 var(--atlas-ink,#1E2033);transition:transform .1s,box-shadow .1s}
+button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--atlas-ink,#1E2033)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--atlas-ink,#1E2033)}
+.all{background:var(--atlas-teal,#1E88A8);color:#fff}
+.stop{background:var(--atlas-err,#DC3545);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:16px 20px 44px;max-width:1160px;margin:auto}
+.card{border-radius:16px;padding:20px;color:var(--atlas-ink,#1E2033);text-align:center;transition:transform .2s,box-shadow .2s;border:2.5px solid var(--atlas-ink,#1E2033);box-shadow:4px 4px 0 var(--atlas-ink,#1E2033)}
+.card.active{transform:translate(-2px,-2px) scale(1.02);border-color:var(--atlas-math,#FF6B35);box-shadow:6px 6px 0 var(--atlas-ink,#1E2033),0 0 0 4px rgba(242,183,5,.35)}
+.card svg{width:100%;max-width:220px;height:165px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}
+.setup{font-family:var(--atlas-font-display,'Fredoka',sans-serif);font-size:1.25rem;font-weight:700;min-height:3em;line-height:1.35}
+.punch{font-family:var(--atlas-font-display,'Fredoka',sans-serif);font-size:1.25rem;color:#B91C1C;font-weight:700;min-height:2em;opacity:0;transform:scale(.3)}
+.punch.show{animation:pop .5s forwards}
+@keyframes pop{70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+.play{background:var(--atlas-teal,#1E88A8);color:#fff;font-size:1.05rem}
+.reveal{background:var(--atlas-gold,#F2B705);color:var(--atlas-ink,#1E2033)}
 .conf{position:fixed;width:12px;height:12px;top:-20px;z-index:9;animation:fall 2s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .spin{animation:spin 8s linear infinite;transform-origin:center;transform-box:fill-box}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style></head><body><div id="stars"></div>
-<header><h1>🚀 Dev's Joke Galaxy 🪐</h1><div class="top">Tap a joke or press Play to hear it!</div>
+<header><div class="nav-row"><a class="atlas-home-pill" href="../">← Einstein Math</a></div><h1>🚀 Dev's Joke Galaxy 🪐</h1><div class="top">Tap a joke or press Play to hear it!</div>
 <button class="all" id="playAll">▶ Play All</button><button class="stop" id="stop">■ Stop</button></header>
 <div class="grid" id="grid"></div>
 <script>

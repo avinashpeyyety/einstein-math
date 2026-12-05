@@ -1,22 +1,21 @@
-/* Einstein Math — 80s Comic Book Theme */
-@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+/* Einstein Math — Unified Field Atlas Theme (builds on css/theme.css) */
 
 :root {
-  --ink: #1a1a2e;
-  --paper: #FFF8E7;
-  --panel: #FFFEF5;
-  --burst-yellow: #FFE66D;
-  --burst-orange: #FF6B35;
-  --burst-cyan: #4ECDC4;
-  --burst-pink: #FF6B9D;
-  --burst-purple: #A78BFA;
-  --halftone: #1a1a2e;
+  --ink: var(--atlas-ink, #1E2033);
+  --paper: var(--atlas-paper, #FAF3E3);
+  --panel: var(--atlas-surface, #FFFDF7);
+  --burst-yellow: var(--atlas-gold, #F2B705);
+  --burst-orange: var(--atlas-math, #FF6B35);
+  --burst-cyan: var(--atlas-teal, #1E88A8);
+  --burst-pink: var(--atlas-jokes, #E85D90);
+  --burst-purple: var(--atlas-physics, #7C5CFF);
+  --halftone: var(--atlas-halftone, rgba(30, 32, 51, 0.055));
   --speech: #ffffff;
-  --correct: #2ecc71;
-  --wrong: #e74c3c;
-  --shadow: 4px 4px 0 var(--ink);
-  --radius: 4px;
-  font-size: 18px;
+  --correct: var(--atlas-ok, #1E9E63);
+  --wrong: var(--atlas-err, #DC3545);
+  --shadow: var(--atlas-shadow, 4px 4px 0 #1E2033);
+  --radius: var(--atlas-radius, 14px);
+  font-size: 16.5px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,46 +24,55 @@ html, body {
   min-height: 100%;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
-  line-height: 1.45;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   background-image:
-    radial-gradient(circle, var(--halftone) 0.8px, transparent 0.9px);
-  background-size: 8px 8px;
+    radial-gradient(ellipse 80% 35% at 50% 0%, rgba(242, 183, 5, 0.14), transparent 65%),
+    radial-gradient(circle, var(--halftone) 1px, transparent 1.1px);
+  background-size: 100% 100%, 10px 10px;
   background-color: var(--paper);
 }
 
-h1, h2, h3, .logo, .burst-text {
-  font-family: 'Bangers', Impact, sans-serif;
+h1, .logo, .burst-text {
+  font-family: var(--atlas-font-comic, 'Bangers', Impact, sans-serif);
   letter-spacing: 0.04em;
   font-weight: 400;
 }
 
+h2, h3 {
+  font-family: var(--atlas-font-display, 'Fredoka', 'Nunito', sans-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 /* —— Layout —— */
 .app {
-  max-width: 920px;
+  max-width: 1020px;
   margin: 0 auto;
-  padding: 1rem 1rem 3rem;
+  padding: 0.9rem 1rem 3rem;
   min-height: 100vh;
 }
 
-.screen { display: none; animation: panelIn 0.35s ease-out; }
+.screen { display: none; animation: panelIn 0.28s ease-out; }
 .screen.active { display: block; }
 
 @keyframes panelIn {
-  from { opacity: 0; transform: translateY(12px) rotate(-0.5deg); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 
-/* —— Comic panels —— */
+/* —— Field Atlas Panels —— */
 .comic-panel {
   background: var(--panel);
-  border: 4px solid var(--ink);
+  border: 2.5px solid var(--ink);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 1.25rem;
+  padding: 1.35rem 1.45rem;
   position: relative;
   margin-bottom: 1.25rem;
 }
@@ -72,18 +80,20 @@ h1, h2, h3, .logo, .burst-text {
 .comic-panel::after {
   content: '';
   position: absolute;
-  inset: 6px;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
+  inset: 5px;
+  border: 1px solid var(--ink);
+  border-radius: calc(var(--radius) - 5px);
   pointer-events: none;
-  opacity: 0.15;
+  opacity: 0.08;
 }
 
 .panel-title {
-  font-size: 1.75rem;
-  margin-bottom: 0.5rem;
-  color: var(--burst-orange);
-  text-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--atlas-font-display, 'Fredoka', sans-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+  text-shadow: none;
 }
 
 /* —— Header / nav —— */
@@ -91,37 +101,48 @@ h1, h2, h3, .logo, .burst-text {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+  padding: 0.6rem 0.95rem;
+  background: var(--panel);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--atlas-shadow-sm, 2px 2px 0 #1E2033);
   flex-wrap: wrap;
 }
 
 .logo {
-  font-size: 2rem;
+  font-size: 1.85rem;
+  line-height: 1;
   color: var(--ink);
-  text-shadow: 3px 3px 0 var(--burst-yellow), -1px -1px 0 var(--burst-cyan);
+  text-shadow: 2.5px 2.5px 0 var(--burst-yellow);
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .logo span { color: var(--burst-orange); }
 
-.nav-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
 
 /* —— Buttons —— */
 .btn {
-  font-family: 'Bangers', Impact, sans-serif;
-  font-size: 1.15rem;
-  letter-spacing: 0.03em;
-  padding: 0.55rem 1.2rem;
-  border: 3px solid var(--ink);
-  border-radius: 6px;
+  font-family: var(--atlas-font-display, 'Fredoka', 'Nunito', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.55rem 1.15rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
   background: var(--burst-yellow);
   color: var(--ink);
   cursor: pointer;
   box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
 }
 
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
@@ -129,10 +150,14 @@ h1, h2, h3, .logo, .burst-text {
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 .btn-primary { background: var(--burst-orange); color: #fff; }
-.btn-cyan { background: var(--burst-cyan); }
+.btn-cyan { background: var(--burst-cyan); color: #fff; }
+.btn-gold { background: var(--burst-yellow); color: var(--ink); }
+.btn-space { background: var(--atlas-space, #2563EB); color: #fff; }
+.btn-data { background: var(--atlas-data, #D97724); color: #fff; }
 .btn-pink { background: var(--burst-pink); color: #fff; }
-.btn-ghost { background: var(--panel); }
-.btn-sm { font-size: 0.95rem; padding: 0.35rem 0.8rem; }
+.btn-ghost { background: var(--atlas-surface-soft, #F6EFE0); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.btn-ghost:hover { background: var(--atlas-gold-soft, #FFF1BD); }
+.btn-sm { font-size: 0.88rem; padding: 0.36rem 0.78rem; border-width: 2px; border-radius: 9px; }
 
 /* —— Landing —— */
 .hero {
@@ -1601,6 +1626,118 @@ a.unit-card.space-card:focus-visible { outline: 4px solid #7C5CFF; outline-offse
 }
 .progress-subject-tabs .btn.active {
   background: var(--burst-cyan);
-  color: var(--ink);
+  color: #fff;
   box-shadow: 2px 2px 0 var(--ink);
 }
+
+/* ==========================================================================
+ * Field Atlas Visual Lab Deck, Studio Wing & Collapsible Parent Drawer
+ * ========================================================================== */
+.wing-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.wing-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--atlas-teal, #1E88A8);
+  margin-bottom: 0.15rem;
+}
+.studio-kicker { color: var(--atlas-data, #D97724); }
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.15rem;
+}
+.lab-card {
+  background: var(--atlas-surface, #FFFDF7);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  border-top: 2.5px solid var(--ink);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.lab-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.lab-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 2px solid var(--ink);
+}
+.lab-math .lab-banner { background: linear-gradient(135deg, #FFE4D6, #FFD1B8); }
+.lab-physics .lab-banner { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); }
+.lab-arcade .lab-banner { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+.lab-space .lab-banner { background: linear-gradient(135deg, #161B33, #242E57); color: #F6EFE0; }
+.lab-space .lab-badge { background: rgba(76, 195, 230, 0.22); color: #7DD3FC; border-color: rgba(125, 211, 252, 0.45); }
+
+.lab-icon { font-size: 1.55rem; line-height: 1; }
+.lab-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 253, 247, 0.9);
+  color: var(--ink);
+}
+.lab-body { padding: 0.85rem 0.95rem 0.5rem; flex: 1; }
+.lab-body h3 { font-size: 1.15rem; margin-bottom: 0.3rem; color: var(--ink); }
+.lab-body p { font-size: 0.88rem; color: var(--atlas-muted, #5C6078); line-height: 1.42; }
+.lab-card > .btn { margin: 0.55rem 0.9rem 0.9rem; width: calc(100% - 1.8rem); }
+
+.studio-wing-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  background: linear-gradient(135deg, #FBF4E4, #F3E7CC);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.studio-wing-copy { flex: 1 1 380px; }
+.studio-wing-copy h3 { font-size: 1.15rem; margin-bottom: 0.25rem; color: var(--ink); }
+.studio-wing-copy p { font-size: 0.88rem; color: var(--atlas-ink-soft, #3D415C); line-height: 1.45; }
+.studio-wing-cta { flex-shrink: 0; }
+
+.parent-drawer { padding: 0.95rem 1.25rem; }
+.parent-drawer-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--atlas-font-display, 'Fredoka', sans-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.parent-drawer-summary::-webkit-details-marker { display: none; }
+.drawer-hint {
+  font-family: var(--atlas-font-body, 'Nunito', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--atlas-teal, #1E88A8);
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--atlas-border-soft, rgba(30, 32, 51, 0.2));
+  background: var(--atlas-surface-soft, #F6EFE0);
+}
+.parent-drawer[open] .drawer-hint { opacity: 0.65; }

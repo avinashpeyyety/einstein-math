@@ -73,7 +73,10 @@
       <div class="earth-missions" id="earth-missions"></div>
     </div>
     <div class="ascent-instrument" id="ascent-instrument">
-      <div class="earth-phase" id="earth-phase">—</div>
+      <div class="ascent-phase-head">
+        <div class="earth-phase" id="earth-phase">—</div>
+        <button type="button" class="earth-mission replay-btn hidden" id="btn-replay-mission" title="Replay this launch &amp; recovery">↻ Replay</button>
+      </div>
       <div class="ascent-hud hidden" id="ascent-hud" aria-hidden="true">
         <div class="ascent-readouts">
           <div class="ascent-cell">
@@ -84,6 +87,16 @@
             <span class="ascent-k">VEL</span>
             <span class="ascent-v mono" id="ascent-vel">—</span>
           </div>
+          <div class="ascent-cell">
+            <span class="ascent-k">MACH</span>
+            <span class="ascent-v mono" id="ascent-mach">—</span>
+          </div>
+        </div>
+        <div class="ascent-phases" id="ascent-phases" aria-label="Flight milestones">
+          <span class="ap-step" data-step="liftoff">Liftoff</span>
+          <span class="ap-step" data-step="ascent">Max-Q</span>
+          <span class="ap-step" data-step="stage">Staging</span>
+          <span class="ap-step" data-step="recovery">Orbit / Catch</span>
         </div>
         <p class="ascent-disclaimer">schematic trajectory, not a guidance solution.</p>
       </div>
@@ -95,6 +108,7 @@
     <div class="life-bar-head">
       <strong id="life-bar-title">Star lifecycle</strong>
       <span class="earth-caption" id="life-caption">Scrub cosmic time · mass path forks after the giant phase</span>
+      <button type="button" class="life-mass-btn life-play-btn" id="btn-life-play" title="Auto-evolve star across cosmic time">▶ Evolve</button>
     </div>
     <div class="life-mass" role="group" aria-label="Mass path">
       <button type="button" class="life-mass-btn active" id="life-mass-low" data-path="low">Sun-like · low mass</button>
@@ -117,6 +131,7 @@
       <div class="life-stage-name mono" id="life-stage-name">Molecular cloud</div>
       <div class="life-era mono" id="life-era">0 — formation</div>
     </div>
+    <div class="life-physics" id="life-physics" aria-label="Live stellar physics"></div>
     <p class="life-note" id="life-note">Cold H₂ / dust lanes collapse under gravity. Dense cores seed stars.</p>
   </div>
 
@@ -124,7 +139,7 @@
   <aside class="hud-panel hud-left">
     <div class="panel-head">
       <h2>Bodies</h2>
-      <span class="panel-hint">click · focus</span>
+      <button type="button" class="tour-btn" id="btn-tour" title="Guided flyby tour of the solar system">▶ Tour</button>
     </div>
     <ul class="body-list" id="body-list" role="listbox" aria-label="Solar system bodies"></ul>
 
@@ -176,6 +191,7 @@
     </div>
     <p class="detail-blurb" id="detail-blurb">The Sun — G2V main-sequence star at the center of the system.</p>
     <dl class="stat-grid" id="detail-stats"></dl>
+    <div class="detail-extra" id="detail-extra"></div>
   </aside>
 
   <!-- Bottom: transport -->

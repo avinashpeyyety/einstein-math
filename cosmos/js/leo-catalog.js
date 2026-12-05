@@ -53,6 +53,30 @@ export const LEO_TOGGLES = [
     publishedPeriodMin: 95, // "about 95 minutes" — ~15 laps of Earth a day, like every orbit ~550 km up
     blurb: "1,584 internet satellites in 72 rings, all at the same height.",
   },
+  {
+    id: "tiangong",
+    name: "Tiangong Station",
+    icon: "🏠",
+    kind: "single",
+    color: 0x34d399,
+    // CMSA modular orbital station (~390 km circular, 41.5° inclination, ~92.4 min period).
+    altKm: 390,
+    inclinationDeg: 41.5,
+    publishedPeriodMin: 92,
+    blurb: "A permanently crewed modular space station orbiting slightly lower than the ISS.",
+  },
+  {
+    id: "sentinel-2",
+    name: "Sentinel-2 (Polar)",
+    icon: "🌍",
+    kind: "single",
+    color: 0xfbbf24,
+    // ESA Copernicus Sentinel-2: 786 km Sun-synchronous polar orbit, 98.6° inclination (~100.6 min period).
+    altKm: 786,
+    inclinationDeg: 98.6,
+    publishedPeriodMin: 101,
+    blurb: "A polar Sun-synchronous Earth observer that photographs forests, oceans & ice every 5 days.",
+  },
 ];
 
 /** Kid-friendly chip data for a toggle: altitude, inclination, period (Kepler). */

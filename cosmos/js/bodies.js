@@ -22,6 +22,8 @@ export const SUN = {
   emissive: 0xffaa22,
   radiusKm: 695700,
   visualRadius: 2.8,
+  gravityG: 27.9,
+  fact: "About 1.3 million Earths could fit inside Sol, and sunlight takes 8 minutes 20 seconds to reach us.",
   blurb: "G2V main-sequence star — 99.8% of the system’s mass, powering every orbit.",
   stats: {
     Radius: "695,700 km",
@@ -44,6 +46,8 @@ export const PLANETS = [
     inclinationDeg: 7.0,
     eccentricity: 0.2056,
     rotationDays: 58.646,
+    gravityG: 0.38,
+    fact: "Because Mercury spins so slowly, a single sunrise-to-sunrise day lasts 176 Earth days — twice as long as its year!",
     blurb: "Smallest planet — scorched dayside, frozen night, eccentric orbit. No moons.",
     stats: {
       "Semi-major": "0.387 AU",
@@ -64,6 +68,8 @@ export const PLANETS = [
     inclinationDeg: 3.4,
     eccentricity: 0.0067,
     rotationDays: -243.025,
+    gravityG: 0.91,
+    fact: "Venus spins backwards, so the Sun rises in the west and sets in the east — and its thick CO₂ blanket makes it hotter than Mercury.",
     blurb: "Earth’s twin by size — runaway greenhouse, retrograde spin. No moons.",
     stats: {
       "Semi-major": "0.723 AU",
@@ -85,6 +91,8 @@ export const PLANETS = [
     inclinationDeg: 0.0,
     eccentricity: 0.0167,
     rotationDays: 0.997,
+    gravityG: 1.0,
+    fact: "Earth races around the Sun at ~29.8 km/s — over 107,000 km/h — while its magnetic field shields our atmosphere.",
     blurb: "The pale blue dot — liquid water, life, and Luna. Press E for Earth LEO theater.",
     stats: {
       "Semi-major": "1.000 AU",
@@ -107,6 +115,8 @@ export const PLANETS = [
     inclinationDeg: 1.85,
     eccentricity: 0.0934,
     rotationDays: 1.026,
+    gravityG: 0.38,
+    fact: "Olympus Mons on Mars is nearly 3× taller than Mount Everest, and a Martian day is only 39 minutes longer than Earth's.",
     blurb: "The red planet — thin CO₂ air, polar caps, and two potato moons: Phobos & Deimos.",
     stats: {
       "Semi-major": "1.524 AU",
@@ -129,6 +139,8 @@ export const PLANETS = [
     eccentricity: 0.0489,
     rotationDays: 0.414,
     hasCrown: true,
+    gravityG: 2.53,
+    fact: "Jupiter's Great Red Spot is a storm wider than Earth, and Jupiter spins so fast its day is under 10 hours!",
     blurb:
       "King of planets — wears the crown. Galilean moons plus a vast swarm of smaller satellites attend court.",
     stats: {
@@ -153,6 +165,8 @@ export const PLANETS = [
     eccentricity: 0.0565,
     rotationDays: 0.444,
     hasRings: true,
+    gravityG: 1.07,
+    fact: "Saturn's average density is lower than liquid water — and its rings stretch 282,000 km wide yet are often only ~10 meters thick.",
     blurb: "Ringed jewel — Titan, Enceladus, and the most moons in the solar system.",
     stats: {
       "Semi-major": "9.54 AU",
@@ -174,6 +188,8 @@ export const PLANETS = [
     inclinationDeg: 0.77,
     eccentricity: 0.0457,
     rotationDays: -0.718,
+    gravityG: 0.89,
+    fact: "Uranus is tilted 98° on its side, so it rolls around the Sun with 42-year-long summers and winters at each pole.",
     blurb: "Sideways ice giant — Shakespearean moons (Titania, Oberon, Miranda…).",
     stats: {
       "Semi-major": "19.2 AU",
@@ -195,6 +211,8 @@ export const PLANETS = [
     inclinationDeg: 1.77,
     eccentricity: 0.0113,
     rotationDays: 0.671,
+    gravityG: 1.14,
+    fact: "Neptune was the first planet discovered by math before anyone saw it through a telescope, and its winds exceed 2,000 km/h.",
     blurb: "Farthest giant — retrograde Triton rules a cold court of moons.",
     stats: {
       "Semi-major": "30.1 AU",
@@ -217,6 +235,8 @@ export const PLANETS = [
     eccentricity: 0.2488,
     rotationDays: -6.387,
     hasCrown: true,
+    gravityG: 0.06,
+    fact: "Pluto has a giant nitrogen-ice glacier shaped like a heart (Tombaugh Regio), and a 30 kg backpack weighs under 2 kg there!",
     blurb:
       "King of the Kuiper belt (in our hearts). Still wears the crown — Charon and the small moons attend court.",
     stats: {
@@ -248,6 +268,7 @@ export const COMETS = [
     inclinationDeg: 162.3,
     eccentricity: 0.967,
     phase0: 0.35,
+    fact: "Comet tails always point away from the Sun — pushed by sunlight and solar wind — even when the comet is flying away!",
     blurb: "The famous Halley — retrograde, ~76-year period, spectacular near perihelion.",
     stats: {
       "Semi-major": "17.8 AU",

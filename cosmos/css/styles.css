@@ -1173,3 +1173,140 @@ body.leo-mode .leo-toggles { display: block; }
   .leo-chip-name { display: none; }
 }
 #earth-missions-wrap.hidden { display: none; } /* C3: the wrap carries .earth-missions, so .earth-missions-wrap.hidden never matched */
+
+/* ==========================================================================
+ * Cosmos Multi-Module Upgrades (Tour, Compare-to-Earth, Flight Phases,
+ * LEO Speed Tags, Star Lifecycle Astrophysics Strip & Auto-Evolve)
+ * ========================================================================== */
+.tour-btn {
+  appearance: none;
+  border: 1px solid var(--panel-border-strong);
+  background: rgba(245, 196, 61, 0.14);
+  color: var(--sun);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tour-btn:hover { background: rgba(245, 196, 61, 0.24); border-color: var(--sun); }
+.tour-btn.active { background: var(--sun); color: #121320; border-color: var(--sun); }
+
+.detail-extra { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.detail-extra:empty { display: none; }
+.compare-earth {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+.ce-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px;
+}
+.ce-track {
+  height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; margin-bottom: 7px;
+}
+.ce-bar {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--sun));
+}
+.ce-weight { font-size: 11.5px; color: var(--text); line-height: 1.35; }
+.detail-fact {
+  background: rgba(245, 196, 61, 0.09);
+  border: 1px solid rgba(245, 196, 61, 0.28);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.detail-fact strong { color: var(--sun); }
+
+.ascent-phase-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.replay-btn {
+  font-size: 11px !important;
+  padding: 4px 10px !important;
+  background: rgba(245, 196, 61, 0.16) !important;
+  border-color: rgba(245, 196, 61, 0.45) !important;
+  color: var(--sun) !important;
+}
+.replay-btn.hidden { display: none !important; }
+.ascent-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 7px;
+}
+.ap-step {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 5px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+.ap-step.done {
+  color: var(--ok);
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.1);
+}
+.ap-step.active {
+  color: #121320;
+  background: var(--sun);
+  border-color: var(--sun);
+}
+
+.leo-speed-tag {
+  font-size: 10.5px;
+  color: var(--accent);
+  margin-left: 4px;
+  opacity: 0.9;
+}
+
+.life-play-btn {
+  margin-left: auto;
+  background: rgba(245, 196, 61, 0.16);
+  border-color: rgba(245, 196, 61, 0.45);
+  color: var(--sun);
+}
+.life-play-btn.active {
+  background: var(--sun);
+  color: #121320;
+  border-color: var(--sun);
+}
+.life-physics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+.lp-cell {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.lp-k { font-size: 9.5px; font-weight: 700; letter-spacing: 0.07em; color: var(--muted); }
+.lp-v { font-size: 11.5px; font-weight: 700; color: var(--text); }
+@media (max-width: 560px) {
+  .earth-bar.is-ascent .ascent-phases { display: none; }
+}
+body.stars-mode .hud-left { display: none; }
+@media (min-width: 901px) {
+  .life-bar {
+    left: 16px;
+    transform: none;
+    width: min(960px, calc(100vw - 16px - 280px - 16px - 12px));
+  }
+}

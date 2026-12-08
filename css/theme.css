@@ -1,0 +1,106 @@
+/* ==========================================================================
+ * Einstein Math — Unified Design System ("Einstein's Illustrated Field Atlas")
+ * Shared tokens across Main App (Math, Physics, Arcade), Space Lab (cosmos/),
+ * Data Lab (data-lab/), and Dev's Joke Galaxy (dev-jokes/).
+ *
+ * Palette anchored directly to the illustrated Einstein character art:
+ *   Warm Cream Paper (#FAF3E3) · Deep Navy-Ink (#1E2033)
+ *   Einstein Coat Gold (#F2B705) · Sweater Teal (#1E88A8)
+ * ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Field Notebook (Light) */
+  --atlas-paper: #FAF3E3;
+  --atlas-paper-deep: #F2E7CE;
+  --atlas-surface: #FFFDF7;
+  --atlas-surface-soft: #F6EFE0;
+  --atlas-ink: #1E2033;
+  --atlas-ink-soft: #3D415C;
+  --atlas-muted: #5C6078;
+  --atlas-border: #1E2033;
+  --atlas-border-soft: rgba(30, 32, 51, 0.18);
+  --atlas-halftone: rgba(30, 32, 51, 0.055);
+
+  /* Signature Character Accents */
+  --atlas-gold: #F2B705;
+  --atlas-gold-soft: #FFF1BD;
+  --atlas-teal: #1E88A8;
+  --atlas-teal-bright: #34B3D4;
+  --atlas-teal-soft: #DFF4FA;
+
+  /* Lab Identity Accents */
+  --atlas-math: #FF6B35;
+  --atlas-physics: #7C5CFF;
+  --atlas-arcade: #EAB308;
+  --atlas-space: #2563EB;
+  --atlas-data: #D97724;
+  --atlas-jokes: #E85D90;
+
+  /* Semantic */
+  --atlas-ok: #1E9E63;
+  --atlas-warn: #D97706;
+  --atlas-err: #DC3545;
+
+  /* Shape & Depth */
+  --atlas-radius: 14px;
+  --atlas-radius-sm: 10px;
+  --atlas-radius-pill: 999px;
+  --atlas-shadow: 4px 4px 0 var(--atlas-ink);
+  --atlas-shadow-sm: 2px 2px 0 var(--atlas-ink);
+  --atlas-shadow-hover: 5px 5px 0 var(--atlas-ink);
+
+  /* Unified 3-Role Typography */
+  --atlas-font-comic: 'Bangers', Impact, sans-serif;
+  --atlas-font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --atlas-font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --atlas-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Observatory Night (Dark Mode — Space Lab & Dark Data Lab) */
+[data-theme="night"],
+html.dark {
+  --atlas-paper: #121320;
+  --atlas-paper-deep: #0B0C16;
+  --atlas-surface: #1B1E30;
+  --atlas-surface-soft: #242840;
+  --atlas-ink: #F6EFE0;
+  --atlas-ink-soft: #D6D2C9;
+  --atlas-muted: #9BA3BD;
+  --atlas-border: rgba(246, 239, 224, 0.22);
+  --atlas-border-soft: rgba(246, 239, 224, 0.12);
+  --atlas-halftone: rgba(246, 239, 224, 0.045);
+
+  --atlas-gold: #F5C43D;
+  --atlas-gold-soft: rgba(245, 196, 61, 0.16);
+  --atlas-teal: #4CC3E6;
+  --atlas-teal-bright: #7DD3FC;
+  --atlas-teal-soft: rgba(76, 195, 230, 0.16);
+
+  --atlas-shadow: 0 14px 36px rgba(5, 6, 14, 0.5);
+  --atlas-shadow-sm: 0 6px 18px rgba(5, 6, 14, 0.4);
+  --atlas-shadow-hover: 0 18px 42px rgba(5, 6, 14, 0.6);
+}
+
+/* Shared Back-to-Atlas pill usable by any standalone lab */
+.atlas-home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--atlas-radius-pill);
+  border: 2px solid var(--atlas-border);
+  background: var(--atlas-surface);
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-body);
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-decoration: none;
+  box-shadow: var(--atlas-shadow-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.atlas-home-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--atlas-shadow);
+}

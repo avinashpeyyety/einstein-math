@@ -28,7 +28,7 @@ import {
   leoCatalogDrawn,
   towerScreenBox, landingScreenBox,
 } from "./earth.js";
-import { LEO_TOGGLES, leoChips, createLeoToggleState } from "./leo.js";
+import { LEO_TOGGLES, leoChips, orbitalPeriodMin, orbitalSpeedKmS, createLeoToggleState } from "./leo.js";
 import {
   createStarLifecycle,
   updateStarLifecycle,
@@ -232,6 +232,20 @@ function syncLifecycleHud(stage) {
   if ($("life-stage-name")) $("life-stage-name").textContent = s.name;
   if ($("life-era")) $("life-era").textContent = s.era || "";
   if ($("life-note")) $("life-note").textContent = s.note || "";
+  const lp = $("life-physics");
+  if (lp && (s.temp || s.radius || s.fusion)) {
+    lp.innerHTML = [
+      s.temp ? `<div class="lp-cell"><span class="lp-k">TEMP</span><span class="lp-v mono">${s.temp}</span></div>` : "",
+      s.radius ? `<div class="lp-cell"><span class="lp-k">SIZE</span><span class="lp-v mono">${s.radius}</span></div>` : "",
+      s.fusion ? `<div class="lp-cell"><span class="lp-k">CORE</span><span class="lp-v">${s.fusion}</span></div>` : "",
+    ].join("");
+  }
+  const playBtn = $("btn-life-play");
+  if (playBtn) {
+    const running = !!(state.playing && state.viewMode === "stars");
+    playBtn.textContent = running ? "⏸ Pause" : "▶ Evolve";
+    playBtn.classList.toggle("active", running);
+  }
   const scrub = $("life-scrub");
   if (scrub && document.activeElement !== scrub) {
     scrub.value = String(Math.round(starLife.t * 1000));
@@ -258,6 +272,7 @@ function syncLifecycleHud(stage) {
   ]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
     .join("");
+  if ($("detail-extra")) $("detail-extra").innerHTML = "";
 }
 
 function buildLifecycleTicks() {
@@ -378,8 +393,30 @@ function syncAscentHud(ascentHud) {
   if (!show) return;
   const alt = $("ascent-alt");
   const vel = $("ascent-vel");
+  const mach = $("ascent-mach");
   if (alt) alt.textContent = formatAscentAlt(ascentHud.altKm);
   if (vel) vel.textContent = formatAscentVel(ascentHud.velKms);
+  if (mach) {
+    const v = ascentHud.velKms;
+    const a = ascentHud.altKm;
+    if (v == null || Number.isNaN(v)) mach.textContent = "—";
+    else if (a > 90 && v > 6.5) mach.textContent = "ORBITAL";
+    else mach.textContent = `M ${(v / 0.34).toFixed(1)}`;
+  }
+  const phaseTxt = ($("earth-phase")?.textContent || "").toLowerCase();
+  const phaseHost = $("ascent-phases");
+  if (phaseHost) {
+    let idx = 0;
+    if (/caught|landed|hover|touchdown|orbit|seco|meco|trans-lunar|entry|boostback|descent/.test(phaseTxt)) idx = 3;
+    else if (/sep|stage|flip|fairing|booster/.test(phaseTxt)) idx = 2;
+    else if (/max-q|pitch|climb|ascent|throttle|burn/.test(phaseTxt)) idx = 1;
+    phaseHost.querySelectorAll(".ap-step").forEach((el, i) => {
+      el.classList.toggle("done", i < idx);
+      el.classList.toggle("active", i === idx);
+    });
+  }
+  const rep = $("btn-replay-mission");
+  if (rep) rep.classList.toggle("hidden", !state.earthMissionId);
 }
 
 function enterLeoMode() {
@@ -393,6 +430,7 @@ function enterLeoMode() {
   hideLifecycleUI();
   $("earth-bar")?.classList.remove("hidden");
   $("earth-bar-title").textContent = "Low Earth Orbit";
+  if ($("detail-extra")) $("detail-extra").innerHTML = "";
   $("earth-caption").textContent = "Clean orbital theater — separate from surface launches";
   $("earth-missions-wrap")?.classList.add("hidden");
   $("earth-sites").innerHTML = "";
@@ -442,9 +480,13 @@ function renderLeoToggles() {
     return `<button type="button" class="earth-mission leo-toggle ${on ? "active" : ""}" data-id="${e.id}" aria-pressed="${on}" title="${e.blurb}">${e.icon} ${e.name}</button>`;
   }).join("");
   chipsHost.innerHTML = LEO_TOGGLES.filter((e) => leoToggles.isOn(e.id))
-    .map((e) => `<div class="leo-chip-group" data-id="${e.id}"><span class="leo-chip-name">${e.icon} ${e.name}</span>${leoChips(e)
-      .map((c) => `<div class="meta-chip" data-chip="${c.key}"><span class="meta-label">${c.label}</span><span class="meta-value mono">${c.value}</span></div>`)
-      .join("")}</div>`)
+    .map((e) => {
+      const spd = orbitalSpeedKmS(e.altKm).toFixed(2);
+      const laps = (1440 / orbitalPeriodMin(e.altKm)).toFixed(1);
+      return `<div class="leo-chip-group" data-id="${e.id}"><span class="leo-chip-name">${e.icon} ${e.name} <span class="leo-speed-tag mono">${spd} km/s · ${laps} laps/d</span></span>${leoChips(e)
+        .map((c) => `<div class="meta-chip" data-chip="${c.key}"><span class="meta-label">${c.label}</span><span class="meta-value mono">${c.value}</span></div>`)
+        .join("")}</div>`;
+    })
     .join("");
   row.querySelectorAll(".leo-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -568,6 +610,7 @@ function onStartMission(missionId) {
   ]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
     .join("");
+  if ($("detail-extra")) $("detail-extra").innerHTML = "";
 }
 
 function updateDetailEarth(site) {
@@ -587,6 +630,7 @@ function updateDetailEarth(site) {
   ]
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
     .join("");
+  if ($("detail-extra")) $("detail-extra").innerHTML = "";
 }
 
 // —— Three.js setup ——
@@ -1326,18 +1370,63 @@ function focusBody(id) {
   controls.update();
 }
 
+const TOUR_ORDER = ["sun", "mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto", "halley"];
+let tourTimer = null;
+let tourIdx = 0;
+
+function stopSolarTour() {
+  if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+  const btn = $("btn-tour");
+  if (btn) { btn.textContent = "▶ Tour"; btn.classList.remove("active"); }
+}
+
+function toggleSolarTour() {
+  if (tourTimer) { stopSolarTour(); return; }
+  if (state.viewMode !== "solar") enterSolarMode();
+  tourIdx = Math.max(0, TOUR_ORDER.indexOf(state.focusId));
+  const btn = $("btn-tour");
+  if (btn) { btn.textContent = "■ Stop"; btn.classList.add("active"); }
+  const step = () => {
+    if (state.viewMode !== "solar") { stopSolarTour(); return; }
+    tourIdx = (tourIdx + 1) % TOUR_ORDER.length;
+    focusBody(TOUR_ORDER[tourIdx]);
+  };
+  step();
+  tourTimer = setInterval(step, 5200);
+}
+
 function updateDetail(id) {
   const def = findDef(id);
   if (!def) return;
   detailName.textContent = def.name;
   detailType.textContent = def.type;
   detailBlurb.textContent = def.blurb;
-  detailStats.innerHTML = Object.entries(def.stats)
-    .map(
-      ([k, v]) =>
-        `<div><dt>${k}</dt><dd>${v}</dd></div>`
-    )
+  const entries = Object.entries(def.stats);
+  if (def.a_au && def.periodDays && !def.stats["Speed"]) {
+    const vKmS = (2 * Math.PI * def.a_au * 149597870.7) / (def.periodDays * 86400);
+    entries.push(["Orbit vel", `${vKmS.toFixed(1)} km/s`]);
+  }
+  detailStats.innerHTML = entries
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
     .join("");
+  const extra = $("detail-extra");
+  if (!extra) return;
+  let html = "";
+  if (def.radiusKm && def.gravityG) {
+    const sizeRatio = def.radiusKm / 6371;
+    const sizeLbl = sizeRatio >= 10 ? `${sizeRatio.toFixed(0)}× Earth` : `${sizeRatio.toFixed(2)}× Earth`;
+    const packKg = (30 * def.gravityG).toFixed(def.gravityG < 0.2 ? 1 : 0);
+    const barW = Math.min(100, Math.max(6, Math.round(Math.log10(sizeRatio * 10 + 1) * 44)));
+    html += `<div class="compare-earth">
+      <div class="ce-head"><span>Compare to Earth</span><span class="mono">${sizeLbl}</span></div>
+      <div class="ce-track"><div class="ce-bar" style="width:${barW}%"></div></div>
+      <div class="ce-weight">🎒 A 30 kg backpack weighs <strong>${packKg} kg</strong> here (${def.gravityG}g)</div>
+    </div>`;
+  }
+  if (def.fact) {
+    html += `<div class="detail-fact"><strong>Did you know?</strong> ${def.fact}</div>`;
+  }
+  extra.innerHTML = html;
 }
 
 // —— Simulation step ——
@@ -1477,10 +1566,23 @@ function wireHud() {
     else document.exitFullscreen?.();
   });
 
-  $("btn-solar")?.addEventListener("click", () => setViewMode("solar"));
-  $("btn-earth")?.addEventListener("click", () => setViewMode("earth"));
-  $("btn-leo")?.addEventListener("click", () => setViewMode("leo"));
-  $("btn-stars")?.addEventListener("click", () => setViewMode("stars"));
+  $("btn-solar")?.addEventListener("click", () => { stopSolarTour(); setViewMode("solar"); });
+  $("btn-earth")?.addEventListener("click", () => { stopSolarTour(); setViewMode("earth"); });
+  $("btn-leo")?.addEventListener("click", () => { stopSolarTour(); setViewMode("leo"); });
+  $("btn-stars")?.addEventListener("click", () => { stopSolarTour(); setViewMode("stars"); });
+  $("btn-tour")?.addEventListener("click", () => toggleSolarTour());
+  $("btn-replay-mission")?.addEventListener("click", () => {
+    if (state.earthMissionId) onStartMission(state.earthMissionId);
+  });
+  $("btn-life-play")?.addEventListener("click", () => {
+    if (!starLife || state.viewMode !== "stars") return;
+    if (starLife.t >= 0.99 && !state.playing) setLifecycleProgress(starLife, 0);
+    state.playing = !state.playing;
+    starLife.playing = state.playing;
+    updatePlayIcons();
+    syncLifecycleHud();
+  });
+  controls.addEventListener("start", () => { if (tourTimer) stopSolarTour(); });
 
   const lifeScrub = $("life-scrub");
   lifeScrub?.addEventListener("input", () => {

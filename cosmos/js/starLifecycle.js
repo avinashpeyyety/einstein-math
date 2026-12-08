@@ -15,6 +15,9 @@ export const STAGES_LOW = [
     t1: 0.14,
     note: "Cold H₂ / dust lanes collapse under gravity. Dense cores seed stars.",
     era: "0 — formation",
+    temp: "~10–30 K",
+    radius: "~10⁵ AU",
+    fusion: "Gravitational collapse",
   },
   {
     id: "protostar",
@@ -24,6 +27,9 @@ export const STAGES_LOW = [
     t1: 0.28,
     note: "Infall heats a luminous core. Bipolar jets clear polar cavities.",
     era: "~10⁵ yr",
+    temp: "~3,500 K",
+    radius: "~2–5 R☉",
+    fusion: "Deuterium ignition",
   },
   {
     id: "main",
@@ -33,6 +39,9 @@ export const STAGES_LOW = [
     t1: 0.48,
     note: "Sun-like star: H→He fusion in the core. Stable for ~10 Gyr.",
     era: "Gyr · G2V",
+    temp: "~5,800 K",
+    radius: "1.0 R☉",
+    fusion: "H → He (p–p chain)",
   },
   {
     id: "giant",
@@ -42,6 +51,9 @@ export const STAGES_LOW = [
     t1: 0.62,
     note: "Core H exhausted. Envelope swells; He ash builds. Tip of RGB/AGB.",
     era: "~Gyr later",
+    temp: "~3,200 K",
+    radius: "~100 R☉",
+    fusion: "H shell + He → C/O",
   },
   {
     id: "pn",
@@ -51,6 +63,9 @@ export const STAGES_LOW = [
     t1: 0.78,
     note: "Outer layers shed as glowing shells. Hot core ionizes the wind.",
     era: "~10⁴ yr",
+    temp: "~100,000 K",
+    radius: "~0.5 ly shell",
+    fusion: "Exposed C/O core",
   },
   {
     id: "wd",
@@ -60,6 +75,9 @@ export const STAGES_LOW = [
     t1: 1,
     note: "Earth-sized remnant supported by electron degeneracy. Cools for eons.",
     era: "remnant",
+    temp: "~25,000 K → cool",
+    radius: "~0.01 R☉ (Earth)",
+    fusion: "None (degeneracy)",
   },
 ];
 
@@ -72,6 +90,9 @@ export const STAGES_HIGH = [
     t1: 0.12,
     note: "Giant molecular cloud fragments. Massive cores form quickly.",
     era: "0 — formation",
+    temp: "~20–50 K",
+    radius: "~10⁵ AU",
+    fusion: "Rapid fragmentation",
   },
   {
     id: "protostar",
@@ -81,6 +102,9 @@ export const STAGES_HIGH = [
     t1: 0.24,
     note: "Rapid accretion; strong UV and outflows. May still be embedded.",
     era: "~10⁴–10⁵ yr",
+    temp: "~12,000 K",
+    radius: "~8–15 R☉",
+    fusion: "Fast H ignition",
   },
   {
     id: "main",
@@ -90,6 +114,9 @@ export const STAGES_HIGH = [
     t1: 0.4,
     note: "O/B star: fierce luminosity, short life (~few–tens of Myr).",
     era: "Myr · O/B",
+    temp: "~35,000 K",
+    radius: "~10–18 R☉",
+    fusion: "H → He (CNO cycle)",
   },
   {
     id: "giant",
@@ -99,6 +126,9 @@ export const STAGES_HIGH = [
     t1: 0.52,
     note: "Envelope bloated; layered fusion shells. Destined for core collapse.",
     era: "late",
+    temp: "~3,600 K",
+    radius: "~800 R☉",
+    fusion: "He → C → O → Si → Fe",
   },
   {
     id: "sn",
@@ -108,6 +138,9 @@ export const STAGES_HIGH = [
     t1: 0.66,
     note: "Iron core collapses; shock unbinds the star. Neutrinos flood out.",
     era: "seconds → months",
+    temp: ">10⁹ K core",
+    radius: "Shockwave",
+    fusion: "r-process heavy elements",
   },
   {
     id: "ns",
@@ -117,6 +150,9 @@ export const STAGES_HIGH = [
     t1: 1,
     note: "City-sized remnant of neutrons. Pulsars, magnetars — extreme density.",
     era: "remnant · ~1.4–2 M☉",
+    temp: "~10⁶ K",
+    radius: "~10 km (city)",
+    fusion: "Neutron degeneracy",
     endState: "ns",
   },
   {
@@ -127,6 +163,9 @@ export const STAGES_HIGH = [
     t1: 1,
     note: "If the core is massive enough, spacetime collapses past any surface.",
     era: "remnant · ≳3 M☉",
+    temp: "Hawking ~nK",
+    radius: "~15 km horizon",
+    fusion: "Event horizon",
     endState: "bh",
   },
 ];

@@ -226,15 +226,32 @@
     renderHub();
   }
 
+  function updateActiveNav(screenId) {
+    const activeScreen = screenId || ($('.screen.active') && $('.screen.active').id) || 'screen-landing';
+    const sub = activeSubjectId();
+    let activeKey = '';
+    if (activeScreen === 'screen-landing') activeKey = 'landing';
+    else if (activeScreen === 'screen-hub' || activeScreen === 'screen-lesson' || activeScreen === 'screen-diagnostic' || activeScreen === 'screen-diag-result') activeKey = sub;
+    else if (activeScreen === 'screen-arcade') activeKey = 'arcade';
+    else if (activeScreen === 'screen-space') activeKey = 'space';
+    else if (activeScreen === 'screen-data') activeKey = 'data';
+    else if (activeScreen === 'screen-progress') activeKey = 'progress';
+    $$('.nav-btns [data-nav]').forEach(btn => {
+      btn.classList.toggle('nav-active', btn.dataset.nav === activeKey);
+    });
+  }
+
   function showScreen(id) {
     if (id !== 'screen-arcade') stopArcadeTimer();
     $$('.screen').forEach(s => s.classList.remove('active'));
     const el = document.getElementById(id);
     if (el) el.classList.add('active');
     if (id !== 'screen-space' && location.hash === '#space') history.replaceState(null, '', location.pathname + location.search);
+    if (id !== 'screen-data' && location.hash === '#data') history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateHeaderUser();
     updateSubjectChip();
+    updateActiveNav(id);
   }
 
   function updateHeaderUser() {
@@ -2052,6 +2069,9 @@
 
     Einstein.mount($('#landing-einstein'), 'idle');
     refreshStudentCast();
+    if (typeof DataLabCatalog !== 'undefined' && DataLabCatalog.renderHomeSlot) {
+      DataLabCatalog.renderHomeSlot($('#home-datalab-slot'));
+    }
 
     if (users.length === 0) {
       createPanel?.classList.remove('hidden');
@@ -2340,6 +2360,8 @@
     }
     syncProgressFromStore();
     const track = activeTrack();
+    const hubTitle = $('#hub-subject-title');
+    if (hubTitle) hubTitle.textContent = activeSubjectId() === 'physics' ? '⚛️ Physics Lab' : '🔢 Math Lab';
     showScreen('screen-hub');
     if (!track) {
       const sub = Subjects.get(activeSubjectId());
@@ -2449,6 +2471,17 @@
     Einstein.speak($('#space-speech'), 'Welcome to my Space Lab! Pick a lab — orbit the planets, launch a rocket, or watch a star grow old. Some labs are still being built in my workshop.');
     const g = $('#space-grid');
     if (g && typeof SpaceLab !== 'undefined') g.innerHTML = SpaceLab.cardsHtml();
+  }
+
+  function renderDataLab() {
+    showScreen('screen-data');
+    if (location.hash !== '#data') history.replaceState(null, '', '#data');
+    Einstein.mount($('#data-einstein'), 'explain');
+    Einstein.speak($('#data-speech'), 'Welcome to Data Lab! Test the live SQL filter preview below, jump straight into any lesson across Track 1 or Track 2, or open the 5-Layer Agentic Data Stack.');
+    const sc = $('#data-showcase');
+    if (sc && typeof DataLabCatalog !== 'undefined' && DataLabCatalog.mountShowcase) DataLabCatalog.mountShowcase(sc);
+    const g = $('#data-grid');
+    if (g && typeof DataLabCatalog !== 'undefined') g.innerHTML = DataLabCatalog.cardsHtml();
   }
 
   /* ——— X11: Fact Arcade — 60-second fact sprints, streaks and personal bests (logic in js/arcade.js) ——— */
@@ -2702,6 +2735,11 @@
     const track = activeTrack() || { label: (ageTracks()[activeTrackId()] || {}).label || '', lessons: {}, units: [] };
     const sub = Subjects.get(activeSubjectId());
     showScreen('screen-progress');
+    $$('[data-progress-subject]').forEach(btn => {
+      const isAct = btn.dataset.progressSubject === activeSubjectId();
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
     const allIds = Object.keys(track.lessons);
     const done = allIds.filter(id => progress.lessons[id]?.status === 'done').length;
     const pct = allIds.length ? Math.round((done / allIds.length) * 100) : 0;
@@ -3510,7 +3548,7 @@
 
   /** X3: switch the active subject — loads its pack on first use (X2), then progress / Today's path / summary
    *  read and write `<subject>:<track>`. The choice persists in prefs.activeSubject. */
-  async function switchSubject(id) {
+  async function switchSubject(id, opts) {
     if (!Subjects.isSelectable(id)) return false;
     try {
       curriculum = Subjects.isPackLoaded(curriculum, id)
@@ -3524,10 +3562,21 @@
     store = Storage.loadStore();
     syncProgressFromStore();
     updateSubjectChip();
-    if ($('#screen-progress')?.classList.contains('active')) renderProgress();
+    if (opts && opts.openHub) renderHub();
+    else if ($('#screen-progress')?.classList.contains('active')) renderProgress();
     else if ($('#screen-hub')?.classList.contains('active')) renderHub();
     else { showScreen('screen-landing'); renderLanding(); }
     return true;
+  }
+
+  function openSubjectLab(subjectId) {
+    requireUserThen(async () => {
+      if (activeSubjectId() !== subjectId || !Subjects.isPackLoaded(curriculum, subjectId)) {
+        await switchSubject(subjectId, { openHub: true });
+      } else {
+        renderHub();
+      }
+    });
   }
 
   function openSubjectModal() {
@@ -3747,14 +3796,24 @@
     $('#btn-parent-json')?.addEventListener('click', () => downloadParentJson());
 
     $('#btn-diag-to-hub')?.addEventListener('click', () => requireUserThen(renderHub));
+    $('#btn-open-math')?.addEventListener('click', () => openSubjectLab('math'));
+    $('#btn-open-physics')?.addEventListener('click', () => openSubjectLab('physics'));
+    $('#btn-open-arcade')?.addEventListener('click', () => requireUserThen(renderArcade));
     $('#btn-open-space')?.addEventListener('click', () => renderSpace());
+    $('#btn-open-data-lab')?.addEventListener('click', () => renderDataLab());
+    $$('[data-progress-subject]').forEach(btn => {
+      btn.addEventListener('click', () => switchSubject(btn.dataset.progressSubject));
+    });
     $$('[data-nav]').forEach(btn => {
       btn.addEventListener('click', () => {
         const t = btn.dataset.nav;
         if (t === 'landing') { showScreen('screen-landing'); renderLanding(); }
+        else if (t === 'math') openSubjectLab('math');
+        else if (t === 'physics') openSubjectLab('physics');
         else if (t === 'hub') requireUserThen(renderHub);
         else if (t === 'progress') requireUserThen(renderProgress);
         else if (t === 'space') renderSpace();
+        else if (t === 'data') renderDataLab();
         else if (t === 'arcade') requireUserThen(renderArcade);
       });
     });
@@ -3877,6 +3936,7 @@
 
   async function boot() {
     const wantSpace = location.hash === '#space'; // back link from cosmos/ (read before showScreen clears it)
+    const wantData = location.hash === '#data';   // back link from data-lab/
     try {
       // X2: lazy subject packs — only data/subjects/math.json (+ the active subject's pack) is fetched
       store = Storage.loadStore();
@@ -3901,6 +3961,7 @@
     renderLanding();
     showScreen('screen-landing');
     if (wantSpace) renderSpace();
+    else if (wantData) renderDataLab();
   }
 
   document.addEventListener('DOMContentLoaded', boot);

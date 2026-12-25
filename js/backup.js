@@ -13,7 +13,7 @@
   const LEGACY_KEY = Storage.STORAGE_KEY_V2 || 'einstein-math-v2'; // v2 copy left in place after migration
   const DB_NAME = 'einstein-math-backup';
   const RESTORED_FLAG = 'em-backup-restored';
-  const FILE_NAME = 'einstein-math-progress.json';
+  const FILE_NAME = 'mathletes-progress.json';
   const canPickFile = typeof window.showSaveFilePicker === 'function';
 
   // ---------- IndexedDB (tiny key/value) ----------
@@ -86,9 +86,9 @@
       return { name: u.displayName, currentTrack: u.trackId, tracks };
     });
     payload.report = {
-      title: 'Einstein Math progress report',
+      title: 'Mathletes progress report',
       savedAt: new Date().toISOString(),
-      howToRestore: 'Open Einstein Math → 💾 Backup → "Restore from a progress file" and pick this file.',
+      howToRestore: 'Open Mathletes → 💾 Backup → "Restore from a progress file" and pick this file.',
       explorers
     };
     return payload;
@@ -162,7 +162,7 @@
     try {
       const h = await window.showSaveFilePicker({
         suggestedName: FILE_NAME,
-        types: [{ description: 'Einstein Math progress', accept: { 'application/json': ['.json'] } }]
+        types: [{ description: 'Mathletes progress', accept: { 'application/json': ['.json'] } }]
       });
       fileHandle = h; filePermission = 'granted';
       await idbPut('fileHandle', h).catch(() => {});

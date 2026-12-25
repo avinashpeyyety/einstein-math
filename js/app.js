@@ -523,7 +523,7 @@
     }
     if (!confirm(
       `Remove ALL ${n} explorer(s) on this device?\n\n` +
-      'This clears every profile and progress under Einstein Math on this browser. Prefs (like read-aloud) stay.\n\n' +
+      'This clears every profile and progress under Mathletes on this browser. Prefs (like read-aloud) stay.\n\n' +
       'This is NOT an import replace — it just wipes local explorers.\n\nOK to continue…'
     )) return;
     if (!confirm('Final confirm: permanently delete all explorers on this device?')) return;
@@ -2712,7 +2712,7 @@
     const a = document.createElement('a');
     const safe = (summary.displayName || 'explorer').replace(/[^\w\-]+/g, '_').slice(0, 32);
     a.href = URL.createObjectURL(blob);
-    a.download = `einstein-math-parent-${safe}.json`;
+    a.download = `mathletes-parent-${safe}.json`;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -3880,7 +3880,7 @@
     const a = document.createElement('a');
     const stamp = new Date().toISOString().slice(0, 10);
     a.href = URL.createObjectURL(blob);
-    a.download = `einstein-math-profiles-${stamp}.json`;
+    a.download = `mathletes-profiles-${stamp}.json`;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -3918,7 +3918,7 @@
           'OK = replace all. Cancel = do nothing.'
         );
         if (!replace) return;
-        const really = confirm("Final confirm: wipe this device's Einstein Math profiles and load the file?");
+        const really = confirm("Final confirm: wipe this device's Mathletes profiles and load the file?");
         if (!really) return;
         store = Storage.replaceAllFromImport(data);
         syncProgressFromStore();

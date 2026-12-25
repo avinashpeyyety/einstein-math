@@ -1,5 +1,5 @@
 /* Einstein Math service worker — caches app shell + curriculum + panels for offline play */
-const CACHE = 'einstein-math-v2.7.0';
+const CACHE = 'einstein-math-v2.8.0';
 // W1b: on-device comic-avatar model (~40 MB) is cached on first use only, and kept across app versions
 const MODEL_CACHE = 'einstein-math-models-v1';
 // X2: subject packs (data/subjects/<id>.json). math is precached (default subject, offline after first visit);
@@ -11,6 +11,8 @@ const PRECACHE = [
   './manifest.webmanifest',
   './css/theme.css',
   './css/comic.css',
+  './vendor/fonts/5431535aff_css2.css',
+  './vendor/fonts/3119145247_css2.css',
   './js/storage.js',
   './js/backup.js',
   './js/subjects.js',

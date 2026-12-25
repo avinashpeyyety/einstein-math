@@ -1,7 +1,7 @@
 {
-  "name": "Einstein Math",
-  "short_name": "Einstein Math",
-  "description": "Cosmic comic-book math adventures for ages 5–12 — device-local, installable, playable offline after first visit.",
+  "name": "Mathletes",
+  "short_name": "Mathletes",
+  "description": "Offline comic-book Math, Physics, 3D Space Lab, Data Lab & Joke Galaxy adventures for ages 5–12 — device-local, installable, playable offline after first visit.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

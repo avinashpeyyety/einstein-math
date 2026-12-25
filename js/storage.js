@@ -1100,7 +1100,7 @@ const Storage = {
         data.version === 2 || data.version === SCHEMA_VERSION || data.activeUserId !== undefined)) {
       return data;
     }
-    throw new Error('Unrecognized file — need an Einstein Math profiles export (einstein-math-v2 or v3)');
+    throw new Error('Unrecognized file — need a Mathletes profiles export (einstein-math-v2 or v3)');
   },
 
   /**

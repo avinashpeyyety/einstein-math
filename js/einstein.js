@@ -3,6 +3,7 @@ const Einstein = {
   states: ['idle', 'explain', 'cheer', 'think'],
   panelBase: 'assets/panels/',
   _speechEnabled: false,
+  _speechRate: 0.95,
   _lastSpoken: '',
   _utterance: null,
 
@@ -56,12 +57,58 @@ const Einstein = {
     this._utterance = null;
   },
 
-  /** Strip UI-ish punctuation noise for kid-friendly TTS */
+  /** Strip UI-ish punctuation noise and verbalize math symbols for kid-friendly TTS */
   _cleanForSpeech(text) {
-    return String(text || '')
-      .replace(/[★⚡⏱→←]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+    const FRAC_DENOMS = {
+      2: ['half', 'halves'],
+      3: ['third', 'thirds'],
+      4: ['fourth', 'fourths'],
+      5: ['fifth', 'fifths'],
+      6: ['sixth', 'sixths'],
+      7: ['seventh', 'sevenths'],
+      8: ['eighth', 'eighths'],
+      9: ['ninth', 'ninths'],
+      10: ['tenth', 'tenths']
+    };
+    const speakFrac = (numStr, denStr) => {
+      const num = parseInt(numStr, 10);
+      const den = parseInt(denStr, 10);
+      const words = FRAC_DENOMS[den];
+      if (words) return (num === 1 ? 'one' : num) + ' ' + (num === 1 ? words[0] : words[1]);
+      return num + ' over ' + den;
+    };
+
+    let s = String(text || '').replace(/[★⚡⏱→←]/g, ' ');
+
+    // Negative sign: − or - at start or after an operator, "(", "=", comparison, comma, or space, directly before a digit
+    s = s.replace(/(^|[+\-\u2212×÷=≠≤≥<>(,\s])[\u2212-](?=\d)/g, (_, pre) => (pre === '(' ? '(negative ' : pre + ' negative '));
+
+    // Mixed numbers (e.g. "1 3/4" -> "1 and 3 fourths") — skip URLs/paths/dates
+    s = s.replace(/(^|[^/.\w])(\d+)\s+(\d+)\/(\d+)(?![/.\w])/g, (_, pre, whole, n, d) => pre + whole + ' and ' + speakFrac(n, d));
+
+    // Simple fractions (e.g. "3/4" -> "3 fourths", "7/12" -> "7 over 12") — skip URLs/paths/dates
+    s = s.replace(/(^|[^/.\w])(\d+)\/(\d+)(?![/.\w])/g, (_, pre, n, d) => pre + speakFrac(n, d));
+
+    // Subtraction: − or - between numbers/parentheses/variables (preserves hyphenated words like "well-known")
+    s = s.replace(/(\d|\))\s*[\u2212-]\s*(?=\d|\(|negative\b)/g, '$1 minus ');
+    s = s.replace(/(\b[a-zA-Z]\b|\d|\))\s+[\u2212-]\s+(?=\d|\(|negative\b|\b[a-zA-Z]\b)/g, '$1 minus ');
+    s = s.replace(/\u2212/g, ' minus ');
+
+    // Comparison & arithmetic symbols
+    s = s
+      .replace(/≠/g, ' is not equal to ')
+      .replace(/≤/g, ' is less than or equal to ')
+      .replace(/≥/g, ' is greater than or equal to ')
+      .replace(/</g, ' is less than ')
+      .replace(/>/g, ' is greater than ')
+      .replace(/=/g, ' equals ')
+      .replace(/×/g, ' times ')
+      .replace(/÷/g, ' divided by ')
+      .replace(/\+/g, ' plus ')
+      .replace(/%(?=\s|[.,!?;:]|$)/g, ' percent')
+      .replace(/%/g, ' percent ');
+
+    return s.replace(/\s+/g, ' ').trim();
   },
 
   speakAloud(text, opts = {}) {
@@ -72,7 +119,7 @@ const Einstein = {
     try {
       this.cancelSpeech();
       const u = new SpeechSynthesisUtterance(cleaned);
-      u.rate = typeof opts.rate === 'number' ? opts.rate : 0.95;
+      u.rate = typeof opts.rate === 'number' ? opts.rate : (typeof this._speechRate === 'number' ? this._speechRate : 0.95);
       u.pitch = 1;
       u.volume = 1;
       this._utterance = u;
@@ -84,7 +131,7 @@ const Einstein = {
   },
 
   replayLast() {
-    if (this._lastSpoken) this.speakAloud(this._lastSpoken, { force: true, rate: 0.95 });
+    if (this._lastSpoken) this.speakAloud(this._lastSpoken, { force: true });
   },
 
   speak(bubbleEl, text, variant) {

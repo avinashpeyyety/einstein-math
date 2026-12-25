@@ -114,13 +114,84 @@
     Storage.saveTrackProgress(store, u.id, activeTrackId(), progress, activeSubjectId());
   }
 
+  const SPEECH_RATE_KEY = 'einstein-math-speech-rate';
+  const SPEECH_SPEEDS = [
+    { rate: 0.8, label: '🐢 Slow', name: 'Slow' },
+    { rate: 0.95, label: '🙂 Normal', name: 'Normal' },
+    { rate: 1.15, label: '🐇 Fast', name: 'Fast' }
+  ];
+
+  function loadSpeechSpeed() {
+    try {
+      const raw = parseFloat(localStorage.getItem(SPEECH_RATE_KEY));
+      const hit = SPEECH_SPEEDS.find(s => Math.abs(s.rate - raw) < 0.01);
+      if (hit) return hit;
+    } catch (_) { /* ignore storage errors */ }
+    return SPEECH_SPEEDS[1];
+  }
+
+  function saveSpeechRate(rate) {
+    try {
+      localStorage.setItem(SPEECH_RATE_KEY, String(rate));
+    } catch (_) { /* ignore storage errors */ }
+  }
+
+  function cycleSpeechSpeed() {
+    const cur = loadSpeechSpeed();
+    const idx = SPEECH_SPEEDS.indexOf(cur);
+    const next = SPEECH_SPEEDS[(idx + 1) % SPEECH_SPEEDS.length];
+    saveSpeechRate(next.rate);
+    syncSpeechFromStore();
+  }
+
+  function answerInputMode(values) {
+    const list = (Array.isArray(values) ? values : [values])
+      .filter(v => v != null && String(v).trim() !== '')
+      .map(v => String(v).trim());
+    if (!list.length) return 'text';
+    const normalize = (s) => s
+      .trim()
+      .replace(/^\$\s*/, '')
+      .replace(/\s*[¢°]$/, '')
+      .replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1');
+    const canonical = normalize(list[0]);
+    if (!canonical) return 'text';
+    if (/[-−/%a-zA-Z]/.test(canonical)) return 'text';
+    const alts = list.slice(1).map(normalize);
+    if (alts.some(a => /[-−/%]/.test(a))) return 'text';
+    if (/^\d*\.\d+$/.test(canonical)) return 'decimal';
+    if (/^\d+$/.test(canonical)) {
+      if (alts.some(a => /^\d*\.\d+$/.test(a))) return 'decimal';
+      return 'numeric';
+    }
+    return 'text';
+  }
+
+  function arcadeInputMode(trackId, op) {
+    if (op === 'int') return 'text';
+    if (op === 'mix' && Arcade.opsFor(trackId).some(o => o.id === 'int')) return 'text';
+    return 'numeric';
+  }
+
+  function questionReadAloudText(prompt, choices) {
+    const base = String(prompt || '').trim();
+    if (Array.isArray(choices) && choices.length) {
+      const sep = /[.?!…:]$/.test(base) ? ' ' : '. ';
+      return `${base}${sep}Choices: ${choices.join(', ')}`;
+    }
+    return base;
+  }
+
   function syncSpeechFromStore() {
     const on = Storage.getSpeechEnabled(store);
+    const speed = loadSpeechSpeed();
+    Einstein._speechRate = speed.rate;
     Einstein.setSpeechEnabled(on);
+    const supported = Einstein.speechSupported();
     const btn = $('#btn-speech-toggle');
     const replay = $('#btn-speech-replay');
+    const speedBtn = $('#btn-speech-speed');
     if (btn) {
-      const supported = Einstein.speechSupported();
       btn.disabled = !supported;
       btn.textContent = on ? '🔊 Read aloud on' : '🔇 Read aloud';
       btn.title = supported
@@ -129,8 +200,14 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     if (replay) {
-      if (on && Einstein.speechSupported()) replay.classList.remove('hidden');
+      if (on && supported) replay.classList.remove('hidden');
       else replay.classList.add('hidden');
+    }
+    if (speedBtn) {
+      speedBtn.textContent = speed.label;
+      speedBtn.setAttribute('aria-label', `Reading speed: ${speed.name}`);
+      if (on && supported) speedBtn.classList.remove('hidden');
+      else speedBtn.classList.add('hidden');
     }
   }
 
@@ -237,7 +314,10 @@
     else if (activeScreen === 'screen-data') activeKey = 'data';
     else if (activeScreen === 'screen-progress') activeKey = 'progress';
     $$('.nav-btns [data-nav]').forEach(btn => {
-      btn.classList.toggle('nav-active', btn.dataset.nav === activeKey);
+      const isCurrent = btn.dataset.nav === activeKey;
+      btn.classList.toggle('nav-active', isCurrent);
+      if (isCurrent) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
     });
   }
 
@@ -2283,13 +2363,22 @@
     );
     $('#diag-progress').textContent = `Warm-Up ${diagIndex + 1} / ${d.questions.length}`;
     const card = $('#diag-card');
+    const readBtnHtml = Einstein.speechSupported()
+      ? `<button type="button" class="btn btn-ghost btn-sm btn-read-q" id="btn-diag-read-q" aria-label="Read question aloud">🔊 Read question</button>`
+      : '';
     card.innerHTML = `
-      <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+      <div class="q-prompt-row">
+        <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+        ${readBtnHtml}
+      </div>
       <div class="choices">
         ${q.choices.map((c) => `
           <button type="button" class="choice" data-val="${escapeAttr(c)}">${escapeHtml(c)}</button>
         `).join('')}
       </div>`;
+    $('#btn-diag-read-q', card)?.addEventListener('click', () => {
+      Einstein.speakAloud(questionReadAloudText(q.prompt, q.choices), { force: true });
+    });
     $$('.choice', card).forEach(btn => {
       btn.addEventListener('click', () => {
         diagAnswers[q.id] = btn.dataset.val;
@@ -2535,6 +2624,10 @@
     arcadeSprint = Arcade.newSprint(trackId, op, (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
     const endsAt = Date.now() + Arcade.SPRINT_SECONDS * 1000;
     const opMeta = Arcade.OPS[op] || { label: op, icon: '' };
+    const inputMode = arcadeInputMode(trackId, op);
+    const textInputAttrs = inputMode === 'text'
+      ? ' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"'
+      : ' autocomplete="off"';
     const body = $('#arcade-body');
     body.innerHTML = `<div class="arcade-game" style="text-align:center;">
       <div class="arcade-hud" style="display:flex;justify-content:space-between;gap:.5rem;font-weight:800;font-size:1.1rem;flex-wrap:wrap;">
@@ -2545,7 +2638,7 @@
       </div>
       <div id="arcade-fact" class="arcade-fact" style="font-size:2.6rem;font-weight:900;margin:1rem 0;" aria-live="polite"></div>
       <form id="arcade-form" autocomplete="off" style="display:flex;gap:.5rem;justify-content:center;">
-        <input id="arcade-input" class="answer-input" inputmode="numeric" aria-label="Your answer" style="font-size:1.6rem;width:8rem;text-align:center;" />
+        <input id="arcade-input" class="answer-input" inputmode="${inputMode}"${textInputAttrs} aria-label="Your answer" style="font-size:1.6rem;width:8rem;text-align:center;" />
         <button type="submit" class="btn btn-cyan">Go</button>
       </form>
       <div id="arcade-flash" style="min-height:1.6rem;margin-top:.5rem;font-weight:700;"></div>
@@ -3265,16 +3358,31 @@
     const isGoal = q.type === 'goal';
     Einstein.mount(stage, 'explain');
     Einstein.speak(bubble, `Lab Check ${idx + 1} of ${list.length} — ${isGoal ? 'set it up, run it, then check!' : 'make your prediction!'}`);
+    const goalText = (isGoal && q.goal && typeof SimChecks !== 'undefined' && SimChecks.describeGoal)
+      ? SimChecks.describeGoal(q.goal)
+      : '';
+    const readBtnHtml = Einstein.speechSupported()
+      ? `<button type="button" class="btn btn-ghost btn-sm btn-read-q" id="btn-sim-q-read" aria-label="Read question aloud">🔊 Read question</button>`
+      : '';
     body.innerHTML = `
       <div class="q-card sim-check" data-check="${escapeAttr(q.id)}" data-check-type="${escapeAttr(q.type)}">
-        <div class="q-prompt">${escapeHtml(q.prompt)}</div>
-        ${isGoal ? `<p class="sim-goal">🎯 Goal: ${escapeHtml(SimChecks.describeGoal(q.goal))}</p>` : ''}
+        <div class="q-prompt-row">
+          <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+          ${readBtnHtml}
+        </div>
+        ${isGoal ? `<p class="sim-goal">🎯 Goal: ${escapeHtml(goalText)}</p>` : ''}
         <div class="sim-host${isGoal ? '' : ' sim-predict'}" id="sim-host"></div>
         ${isGoal ? '' : `<div class="choices" id="q-choices">${q.choices.map((c, i) =>
           `<button type="button" class="choice" data-choice="${i}">${escapeHtml(c.label)}</button>`).join('')}</div>`}
         <div class="hint-line hidden" id="q-hint"></div>
         <div class="feedback-line" id="q-feedback" aria-live="polite"></div>
       </div>`;
+    $('#btn-sim-q-read', body)?.addEventListener('click', () => {
+      const readText = isGoal
+        ? (goalText ? `${String(q.prompt || '').trim()}${/[.?!…:]$/.test(String(q.prompt || '').trim()) ? ' ' : '. '}Goal: ${goalText}` : questionReadAloudText(q.prompt))
+        : questionReadAloudText(q.prompt, (q.choices || []).map(c => c.label));
+      Einstein.speakAloud(readText, { force: true });
+    });
     const feedback = $('#q-feedback');
     const hintEl = $('#q-hint');
     let answered = false;
@@ -3403,14 +3511,21 @@
         : `Quick Check ${idx + 1} of ${list.length} — show what you know!`
     );
 
-    let html = `<div class="q-card"><div class="q-prompt">${escapeHtml(q.prompt)}</div>`;
+    const readBtnHtml = Einstein.speechSupported()
+      ? `<button type="button" class="btn btn-ghost btn-sm btn-read-q" id="btn-q-read" aria-label="Read question aloud">🔊 Read question</button>`
+      : '';
+    let html = `<div class="q-card"><div class="q-prompt-row"><div class="q-prompt">${escapeHtml(q.prompt)}</div>${readBtnHtml}</div>`;
     if (q.type === 'mc') {
       html += `<div class="choices" id="q-choices">
         ${q.choices.map(c => `<button type="button" class="choice" data-val="${escapeAttr(c)}">${escapeHtml(c)}</button>`).join('')}
       </div>`;
     } else {
+      const fillMode = answerInputMode([q.answer, ...(q.accept || [])]);
+      const fillTextAttrs = fillMode === 'text'
+        ? ' autocorrect="off" autocapitalize="off" spellcheck="false"'
+        : '';
       html += `<div class="fill-row">
-        <input type="text" id="q-fill" inputmode="numeric" autocomplete="off" placeholder="Your answer" />
+        <input type="text" id="q-fill" inputmode="${fillMode}" autocomplete="off"${fillTextAttrs} placeholder="Your answer" />
         <button type="button" class="btn btn-primary btn-sm" id="btn-submit">Check</button>
       </div>`;
     }
@@ -3418,6 +3533,10 @@
     html += `<div class="feedback-line" id="q-feedback"></div></div>`;
     body.innerHTML = html;
     actions.innerHTML = '';
+
+    $('#btn-q-read', body)?.addEventListener('click', () => {
+      Einstein.speakAloud(questionReadAloudText(q.prompt, q.type === 'mc' ? q.choices : null), { force: true });
+    });
 
     const feedback = $('#q-feedback');
     const hintEl = $('#q-hint');
@@ -3582,6 +3701,8 @@
 
   /* ---------- W1b comic avatar (device-local) ---------- */
   const avatarCtx = { src: null, cx: 0, cy: 0, side: 0, base: 0, result: null, drag: null };
+  let avatarModalOpener = null;
+  let switcherModalOpener = null;
 
   function drawAvatarCrop() {
     const cv = $('#avatar-crop');
@@ -3624,11 +3745,16 @@
     if (avatarCtx.src && avatarCtx.src.close) avatarCtx.src.close();
     avatarCtx.src = null;
     avatarCtx.result = null;
+    if (avatarModalOpener && avatarModalOpener.focus) {
+      try { avatarModalOpener.focus(); } catch (_) { /* ignore */ }
+    }
+    avatarModalOpener = null;
   }
 
   /** Profile modal: same builder as the Home card, plus the drag/zoom crop step and a preview. */
   async function startComicAvatar(file) {
     try {
+      avatarModalOpener = document.activeElement;
       const { src, box } = await loadExplorerPhoto(file);
       // warm the vendored model while the parent adjusts the crop; if it can't load, Make → canvas filter
       if (typeof Comicify !== 'undefined') Comicify.loadSegmenter(MODEL_BASE).catch(() => {});
@@ -3642,6 +3768,7 @@
       showAvatarStep('crop');
       $('#avatar-modal')?.classList.remove('hidden');
       drawAvatarCrop();
+      $('#btn-avatar-cancel')?.focus();
     } catch (err) {
       notice(((err && err.message) || 'That photo did not work.') + ' Keeping the letter avatar.');
     }
@@ -3728,9 +3855,18 @@
     });
   }
 
+  function closeSwitcher() {
+    $('#switcher-modal')?.classList.add('hidden');
+    if (switcherModalOpener && switcherModalOpener.focus) {
+      try { switcherModalOpener.focus(); } catch (_) { /* ignore */ }
+    }
+    switcherModalOpener = null;
+  }
+
   function openSwitcher() {
     const modal = $('#switcher-modal');
     if (!modal) return;
+    switcherModalOpener = document.activeElement;
     const list = $('#switcher-list');
     const users = Storage.listUsers(store);
     list.innerHTML = users.map(u => {
@@ -3748,12 +3884,13 @@
         Storage.setActiveUser(store, btn.dataset.switchId);
         store = Storage.loadStore();
         syncProgressFromStore();
-        modal.classList.add('hidden');
+        closeSwitcher();
         showScreen('screen-landing');
         renderLanding();
       });
     });
     modal.classList.remove('hidden');
+    ($('[data-switch-id]', list) || $('#btn-close-switcher'))?.focus();
   }
 
   function wireNav() {
@@ -3813,20 +3950,39 @@
     });
     $('#btn-reset-all-explorers')?.addEventListener('click', () => resetAllExplorers());
     $('#user-chip')?.addEventListener('click', openSwitcher);
-    $('#btn-close-switcher')?.addEventListener('click', () => {
-      $('#switcher-modal')?.classList.add('hidden');
-    });
+    $('#btn-close-switcher')?.addEventListener('click', closeSwitcher);
     $('#switcher-modal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'switcher-modal') e.target.classList.add('hidden');
+      if (e.target.id === 'switcher-modal') closeSwitcher();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const avatarModal = $('#avatar-modal');
+      if (avatarModal && !avatarModal.classList.contains('hidden')) {
+        closeAvatarModal();
+        return;
+      }
+      const switcherModal = $('#switcher-modal');
+      if (switcherModal && !switcherModal.classList.contains('hidden')) {
+        closeSwitcher();
+      }
     });
     wireComicAvatar();
-    $('.logo')?.addEventListener('click', () => {
+    const goHome = () => {
       showScreen('screen-landing');
       renderLanding();
+    };
+    const logoEl = $('.logo');
+    logoEl?.addEventListener('click', goHome);
+    logoEl?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        goHome();
+      }
     });
 
     $('#btn-speech-toggle')?.addEventListener('click', () => toggleSpeech());
     $('#btn-speech-replay')?.addEventListener('click', () => Einstein.replayLast());
+    $('#btn-speech-speed')?.addEventListener('click', () => cycleSpeechSpeed());
 
     $('#btn-export-all')?.addEventListener('click', () => exportAllProfiles());
     $('#btn-import-profiles')?.addEventListener('click', () => {

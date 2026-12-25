@@ -158,12 +158,12 @@ h2, h3 {
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-.btn-primary { background: var(--burst-orange); color: #fff; }
-.btn-cyan { background: var(--burst-cyan); color: #fff; }
+.btn-primary { background: var(--burst-orange); color: var(--ink); }
+.btn-cyan { background: #16728E; color: #fff; }
 .btn-gold { background: var(--burst-yellow); color: var(--ink); }
 .btn-space { background: var(--atlas-space, #2563EB); color: #fff; }
-.btn-data { background: var(--atlas-data, #D97724); color: #fff; }
-.btn-pink { background: var(--burst-pink); color: #fff; }
+.btn-data { background: var(--atlas-data, #D97724); color: var(--ink); }
+.btn-pink { background: var(--burst-pink); color: var(--ink); }
 .btn-ghost { background: var(--atlas-surface-soft, #F6EFE0); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 .btn-ghost:hover { background: var(--atlas-gold-soft, #FFF1BD); }
 .btn-sm { font-size: 0.88rem; padding: 0.36rem 0.78rem; border-width: 2px; border-radius: 9px; }
@@ -351,10 +351,33 @@ h2, h3 {
   margin-bottom: 1rem;
 }
 
+.q-prompt-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
 .q-prompt {
   font-size: 1.25rem;
   font-weight: 700;
   margin-bottom: 1rem;
+}
+
+.q-prompt-row .q-prompt {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-read-q {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--atlas-radius-pill, 999px);
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .choices {
@@ -830,7 +853,7 @@ h2, h3 {
 
 
 /* Mastery / review polish */
-.badge.review { background: var(--pink, #FF6B9D); color: #fff; }
+.badge.review { background: #FF6B9D; color: var(--atlas-ink, #1E2033); }
 .badge.needs-review { background: #FFB347; color: var(--atlas-ink, #1E2033); }
 .unit-card.recommended { box-shadow: 6px 6px 0 rgba(255, 107, 53, 0.35); }
 .rec-pill {
@@ -1015,7 +1038,7 @@ h2, h3 {
 
 @media (max-width: 720px) {
   .top-bar-right { flex-wrap: wrap; justify-content: flex-end; }
-  .speech-toggle, .speech-replay { font-size: 0.85rem; }
+  .speech-toggle, .speech-replay, .speech-speed { font-size: 0.85rem; }
 }
 
 @media (max-width: 640px) {
@@ -1052,7 +1075,8 @@ h2, h3 {
     white-space: nowrap;
   }
   .top-bar .speech-toggle,
-  .top-bar .speech-replay {
+  .top-bar .speech-replay,
+  .top-bar .speech-speed {
     font-size: 0.72rem;
   }
   .top-bar .user-chip {

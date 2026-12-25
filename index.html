@@ -39,13 +39,16 @@
 <body>
   <div class="app">
     <header class="top-bar">
-      <div class="logo" title="Home">Math<span>letes</span></div>
+      <div class="logo" role="button" tabindex="0" aria-label="Mathletes home" title="Home">Math<span>letes</span></div>
       <div class="top-bar-right">
-        <button type="button" class="btn btn-ghost btn-sm speech-toggle" id="btn-speech-toggle" title="Read Einstein aloud">
+        <button type="button" class="btn btn-ghost btn-sm speech-toggle" id="btn-speech-toggle" aria-pressed="false" title="Read Einstein aloud">
           🔇 Read aloud
         </button>
         <button type="button" class="btn btn-ghost btn-sm speech-replay hidden" id="btn-speech-replay" title="Replay last line">
           🔊 Replay
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm speech-speed hidden" id="btn-speech-speed" title="Change reading speed" aria-label="Reading speed: Normal">
+          🙂 Normal
         </button>
         <button type="button" class="user-chip hidden" id="user-chip" title="Switch explorer">
           <span class="user-avatar" id="user-avatar">E</span>
@@ -54,7 +57,7 @@
             <span class="muted" id="user-track-label"></span>
           </span>
         </button>
-        <nav class="nav-btns">
+        <nav class="nav-btns" aria-label="Primary navigation">
           <button type="button" class="btn btn-ghost btn-sm" data-nav="landing">Home</button>
           <button type="button" class="btn btn-ghost btn-sm" data-nav="math" title="Math Lab — cosmic math lessons &amp; mission map">🔢 Math</button>
           <button type="button" class="btn btn-ghost btn-sm" data-nav="physics" title="Physics Lab — push, float, friction &amp; machine sims">⚛️ Physics</button>
@@ -67,6 +70,7 @@
       </div>
     </header>
 
+    <main>
     <!-- LANDING -->
     <section id="screen-landing" class="screen active">
       <div class="comic-panel hero">
@@ -82,7 +86,7 @@
           <h1>Cosmic Adventures<br>in Numbers!</h1>
           <p class="tagline">Einstein teaches — your explorer learns beside him. Offline comic adventures across Math &amp; Physics, 3D Space Lab, Data Lab, and Joke Galaxy — pick an age track!</p>
           <div class="speech-wrap">
-            <div class="speech-bubble" id="landing-speech">Loading…</div>
+            <div class="speech-bubble" id="landing-speech" aria-live="polite">Loading…</div>
           </div>
           <div class="hero-actions" id="landing-continue">
             <button type="button" class="btn btn-primary" id="btn-start">Start Adventure</button>
@@ -183,9 +187,9 @@
           <span class="drawer-hint">Tap to expand</span>
         </summary>
         <ul class="steps-list" style="margin-top:0.85rem;">
-          <li>Create a named explorer and pick an age track (5–6, 7–8, or 9–10)</li>
+          <li>Create a named explorer and pick an age track (5–6, 7–8, 9–10, or 11–12)</li>
           <li>Quick cosmic warm-up (diagnostic) — no pressure!</li>
-          <li>Mission Map: explain → example → practice → check across ~28–30 lessons per track</li>
+          <li>Mission Map: explain → example → practice → check — Math has 32 lessons for ages 5–6, 43 for 7–8, 42 for 9–10, and 8 for 11–12, plus Physics labs</li>
           <li><strong>Mastery &amp; spaced review</strong> — hit ~80% on the check to master; reviews pop up later so skills stick</li>
           <li>Missed the check? Retry weak spots before a full redo — Einstein coaches gently</li>
           <li>Multiple kids on one device — each keeps separate stars (device-local only); rename &amp; comic photo on Home explorer cards / create form (comicified on-device)</li>
@@ -204,7 +208,7 @@
             <div class="einstein-stage" id="diag-einstein"></div>
             <div class="student-stage" id="diag-student" data-student></div>
           </div>
-          <div class="speech-wrap"><div class="speech-bubble" id="diag-speech"></div></div>
+          <div class="speech-wrap"><div class="speech-bubble" id="diag-speech" aria-live="polite"></div></div>
         </div>
         <div id="diag-card"></div>
       </div>
@@ -251,7 +255,7 @@
           <div class="cast-duo">
             <div class="einstein-stage" id="arcade-einstein" style="width:120px;height:150px;"></div>
           </div>
-          <div class="speech-wrap"><div class="speech-bubble" id="arcade-speech"></div></div>
+          <div class="speech-wrap"><div class="speech-bubble" id="arcade-speech" aria-live="polite"></div></div>
         </div>
       </div>
       <h2 class="panel-title">⚡ Fact Arcade <span class="hub-track" id="arcade-track-label"></span></h2>
@@ -372,18 +376,19 @@
             <div class="einstein-stage" id="lesson-einstein"></div>
             <div class="student-stage" id="lesson-student" data-student></div>
           </div>
-          <div class="speech-wrap"><div class="speech-bubble" id="lesson-speech"></div></div>
+          <div class="speech-wrap"><div class="speech-bubble" id="lesson-speech" aria-live="polite"></div></div>
         </div>
         <div id="lesson-body"></div>
         <div id="lesson-actions" style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;"></div>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" data-nav="hub" style="margin-top:0.5rem;">← Exit to Map</button>
     </section>
+    </main>
 
     <!-- Comic avatar modal (W1b) -->
-    <div id="avatar-modal" class="modal-backdrop hidden">
+    <div id="avatar-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title">
       <div class="comic-panel modal-panel avatar-modal-panel">
-        <h2 class="panel-title">Comic avatar</h2>
+        <h2 class="panel-title" id="avatar-modal-title">Comic avatar</h2>
         <div id="avatar-step-crop">
           <p class="muted avatar-tip">Drag to move, slide to zoom. Fit one face and the hair inside the dashed outline.</p>
           <canvas id="avatar-crop" class="avatar-crop" width="320" height="320"></canvas>
@@ -409,16 +414,16 @@
     </div>
 
     <!-- Switcher modal -->
-    <div id="switcher-modal" class="modal-backdrop hidden">
+    <div id="switcher-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="switcher-modal-title">
       <div class="comic-panel modal-panel">
-        <h2 class="panel-title">Switch Explorer</h2>
+        <h2 class="panel-title" id="switcher-modal-title">Switch Explorer</h2>
         <div id="switcher-list" class="user-picker-list"></div>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-close-switcher" style="margin-top:1rem;">Close</button>
       </div>
     </div>
 
     <footer class="site-footer">
-      <div>Mathletes · Ages 5–12 · v2.8.3 · Progress stays on your device (no accounts) · Installable / offline after first visit</div>
+      <div>Mathletes · Ages 5–12 · v2.9.0 · Progress stays on your device (no accounts) · Installable / offline after first visit</div>
       <div class="site-footer-meta">
         Created by <strong>Avinash Peyyety</strong> · Free &amp; Non-Commercial
         (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noreferrer">PolyForm Noncommercial 1.0.0</a>) ·

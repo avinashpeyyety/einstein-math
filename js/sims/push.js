@@ -150,12 +150,15 @@
           ctx.beginPath(); ctx.moveTo(X(m), floorY - 70); ctx.lineTo(X(m) + 18, floorY - 62); ctx.lineTo(X(m), floorY - 54); ctx.closePath(); ctx.fill(); ctx.stroke();
         });
         ctx.fillStyle = '#1F1F1F'; ctx.fillText('start', X(0) - 14, floorY + 36);
-        // Einstein on the left (comic head: white hair, face, mustache)
+        // Einstein on the left (comic head: warm ivory hair & mustache, Field Atlas gold coat & teal turtleneck)
         const ex = 32, ey = floorY - 60;
-        ctx.fillStyle = '#F5F5F5'; ctx.beginPath(); ctx.arc(ex, ey - 6, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#1E2033';
+        ctx.fillStyle = '#FAF6EC'; ctx.beginPath(); ctx.arc(ex, ey - 6, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#FCD9B6'; ctx.beginPath(); ctx.arc(ex, ey + 2, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#9CA3AF'; ctx.fillRect(ex - 9, ey + 6, 18, 5);
-        ctx.fillStyle = '#7C3AED'; ctx.fillRect(ex - 14, ey + 18, 28, 42); ctx.strokeRect(ex - 14, ey + 18, 28, 42);
+        ctx.fillStyle = '#FAF6EC'; ctx.fillRect(ex - 9, ey + 6, 18, 5); ctx.strokeRect(ex - 9, ey + 6, 18, 5);
+        ctx.fillStyle = '#F2B705'; ctx.fillRect(ex - 14, ey + 18, 28, 42); ctx.strokeRect(ex - 14, ey + 18, 28, 42);
+        ctx.fillStyle = '#1E88A8'; ctx.fillRect(ex - 8, ey + 18, 16, 9); ctx.strokeRect(ex - 8, ey + 18, 16, 9);
+        ctx.strokeStyle = '#1F1F1F';
         // the box / cart (bigger and darker when heavier)
         const size = 26 + Math.min(26, p.mass * 5);
         const cx = X(state.x) - size / 2;

@@ -10,6 +10,8 @@ body{margin:0;font-family:var(--atlas-font-body,'Nunito',sans-serif);background-
 @keyframes tw{from{opacity:.25}to{opacity:.9}}
 header{text-align:center;padding:20px 20px 16px;max-width:1060px;margin:0 auto}
 .nav-row{display:flex;justify-content:flex-start;margin-bottom:8px}
+.title-row{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.einstein-badge{width:44px;height:44px;flex-shrink:0;border-radius:50%;display:block}
 h1{font-family:var(--atlas-font-comic,'Bangers',Impact,sans-serif);letter-spacing:.04em;font-weight:400;font-size:clamp(2.2rem,6vw,3.4rem);margin:.15em 0;color:var(--atlas-ink,#1E2033);text-shadow:3px 3px 0 var(--atlas-gold,#F2B705)}
 .top{font-size:1.1rem;color:var(--atlas-muted,#5C6078);font-weight:700;margin-bottom:10px}
 button{font-family:var(--atlas-font-display,'Fredoka',sans-serif);font-size:1.05rem;border:2.5px solid var(--atlas-ink,#1E2033);border-radius:12px;padding:11px 22px;min-height:46px;cursor:pointer;margin:6px;font-weight:700;box-shadow:3px 3px 0 var(--atlas-ink,#1E2033);transition:transform .1s,box-shadow .1s}
@@ -33,7 +35,7 @@ button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--atlas-ink,
 .spin{animation:spin 8s linear infinite;transform-origin:center;transform-box:fill-box}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style></head><body><div id="stars"></div>
-<header><div class="nav-row"><a class="atlas-home-pill" href="../">← Mathletes</a></div><h1>🚀 Dev's Joke Galaxy 🪐</h1><div class="top">Tap a joke or press Play to hear it!</div>
+<header><div class="nav-row"><a class="atlas-home-pill" href="../">← Mathletes</a></div><div class="title-row"><img src="../assets/einstein-badge.svg" alt="" aria-hidden="true" class="einstein-badge" width="44" height="44"><h1>🚀 Dev's Joke Galaxy 🪐</h1></div><div class="top">Tap a joke or press Play to hear it!</div>
 <button class="all" id="playAll">▶ Play All</button><button class="stop" id="stop">■ Stop</button></header>
 <div class="grid" id="grid"></div>
 <script>

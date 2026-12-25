@@ -7,7 +7,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="Mathletes — offline comic-book math, physics, 3D space, data &amp; joke adventures for ages 5–12" />
   <meta name="theme-color" content="#FF6B35" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -408,16 +408,6 @@
       </div>
     </div>
 
-    <!-- Subject modal (Track P) -->
-    <div id="subject-modal" class="modal-backdrop hidden">
-      <div class="comic-panel modal-panel">
-        <h2 class="panel-title">Subjects</h2>
-        <p class="muted" style="margin:0 0 0.75rem;">Math is live. Physics is coming soon.</p>
-        <div id="subject-list" class="user-picker-list"></div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-subject" style="margin-top:1rem;">Close</button>
-      </div>
-    </div>
-
     <!-- Switcher modal -->
     <div id="switcher-modal" class="modal-backdrop hidden">
       <div class="comic-panel modal-panel">
@@ -428,7 +418,12 @@
     </div>
 
     <footer class="site-footer">
-      Mathletes · Ages 5–12 · v2.8.2 · Progress stays on your device (no accounts) · Installable / offline after first visit
+      <div>Mathletes · Ages 5–12 · v2.8.3 · Progress stays on your device (no accounts) · Installable / offline after first visit</div>
+      <div class="site-footer-meta">
+        Created by <strong>Avinash Peyyety</strong> · Free &amp; Non-Commercial
+        (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noreferrer">PolyForm Noncommercial 1.0.0</a>) ·
+        Official: <a href="https://avinashpeyyety.github.io/einstein-math/">avinashpeyyety.github.io/einstein-math</a>
+      </div>
     </footer>
   </div>
 
@@ -457,11 +452,6 @@
     })();
   </script>
 
-  <footer style="margin:18px auto 10px;padding:8px 12px;text-align:center;font:500 11.5px/1.4 system-ui,sans-serif;opacity:0.72;letter-spacing:0.02em;">
-    Created by <strong>Avinash Peyyety</strong> · Free &amp; Non-Commercial
-    (<a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noreferrer" style="color:inherit;">PolyForm Noncommercial 1.0.0</a>) ·
-    Official: <a href="https://avinashpeyyety.github.io/einstein-math/" style="color:inherit;">avinashpeyyety.github.io/einstein-math</a>
-  </footer>
   <script>
     (function () {
       var OFFICIAL = "https://avinashpeyyety.github.io/einstein-math/";

@@ -67,7 +67,11 @@ body {
 .zen-shell {
   max-width: 980px;
   margin: 0 auto;
-  padding: 14px 18px 48px;
+  padding:
+    calc(14px + env(safe-area-inset-top, 0px))
+    calc(18px + env(safe-area-inset-right, 0px))
+    calc(48px + env(safe-area-inset-bottom, 0px))
+    calc(18px + env(safe-area-inset-left, 0px));
   display: flex;
   flex-direction: column;
   gap: 14px;

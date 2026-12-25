@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dev's Joke Galaxy — Mathletes</title>
 <link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="../css/theme.css" />
@@ -9,7 +9,7 @@ body{margin:0;font-family:var(--atlas-font-body,'Nunito',sans-serif);background-
 #stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
 .star{position:absolute;border-radius:50%;animation:tw 2s infinite alternate}
 @keyframes tw{from{opacity:.25}to{opacity:.9}}
-header{text-align:center;padding:20px 20px 16px;max-width:1060px;margin:0 auto}
+header{text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) 16px calc(20px + env(safe-area-inset-left,0px));max-width:1060px;margin:0 auto}
 .nav-row{display:flex;justify-content:flex-start;margin-bottom:8px}
 .title-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;max-width:100%}
 .einstein-badge{width:44px;height:44px;flex-shrink:0;border-radius:50%;display:block}
@@ -20,7 +20,7 @@ button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--atlas-ink
 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--atlas-ink,#1E2033)}
 .all{background:var(--atlas-teal,#1E88A8);color:#fff}
 .stop{background:var(--atlas-err,#DC3545);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;padding:16px 20px 44px;max-width:1160px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;padding:16px calc(20px + env(safe-area-inset-right,0px)) calc(44px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));max-width:1160px;margin:auto}
 .card{min-width:0;border-radius:16px;padding:20px;color:var(--atlas-ink,#1E2033);text-align:center;transition:transform .2s,box-shadow .2s;border:2.5px solid var(--atlas-ink,#1E2033);box-shadow:4px 4px 0 var(--atlas-ink,#1E2033)}
 .card.active{transform:translate(-2px,-2px) scale(1.02);border-color:var(--atlas-math,#FF6B35);box-shadow:6px 6px 0 var(--atlas-ink,#1E2033),0 0 0 4px rgba(242,183,5,.35)}
 .card svg{width:100%;max-width:220px;height:165px;animation:bob 2.6s ease-in-out infinite}
@@ -36,20 +36,20 @@ button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--atlas-ink,
 .spin{animation:spin 8s linear infinite;transform-origin:center;transform-box:fill-box}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:768px){
-  header{padding:16px 14px 12px}
-  .grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;padding:12px 14px 36px}
+  header{padding:calc(16px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) 12px calc(14px + env(safe-area-inset-left,0px))}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;padding:12px calc(14px + env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
   .card{padding:16px}
   .setup,.punch{font-size:1.15rem}
 }
 @media (max-width:560px){
-  header{padding:12px 12px 10px}
+  header{padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 10px calc(12px + env(safe-area-inset-left,0px))}
   .nav-row{margin-bottom:10px}
   .title-row{gap:8px}
   .einstein-badge{width:36px;height:36px}
   h1{font-size:clamp(1.6rem,7.2vw,2.1rem);text-shadow:2px 2px 0 var(--atlas-gold,#F2B705)}
   .top{font-size:.98rem;margin-bottom:8px}
   button{font-size:.95rem;padding:10px 14px;min-height:44px;margin:4px}
-  .grid{grid-template-columns:1fr;gap:14px;padding:10px 12px 32px}
+  .grid{grid-template-columns:1fr;gap:14px;padding:10px calc(12px + env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px))}
   .card{padding:16px 14px}
   .card.active{transform:translate(-1px,-1px)}
   .card svg{max-width:190px;height:140px}

@@ -3579,30 +3579,6 @@
     });
   }
 
-  function openSubjectModal() {
-    const modal = $('#subject-modal');
-    if (!modal || typeof Subjects === 'undefined') return;
-    const list = $('#subject-list');
-    const activeId = Storage.getActiveSubject(store);
-    list.innerHTML = Subjects.CATALOG.map((sub) => {
-      const soon = sub.status !== 'live';
-      const sel = sub.id === activeId ? ' selected' : '';
-      const badge = soon ? '<span class="soon-badge">soon</span>' : '';
-      return `<button type="button" class="user-card subject-card${soon ? ' soon' : ''}${sel}" data-subject-id="${escapeAttr(sub.id)}" aria-pressed="${sub.id === activeId ? 'true' : 'false'}">
-        <span class="user-card-text">
-          <strong>${escapeHtml(sub.label)}${badge}</strong>
-          <span class="muted">${escapeHtml(sub.blurb || '')}</span>
-        </span>
-      </button>`;
-    }).join('');
-    $$('[data-subject-id]', list).forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        if (await switchSubject(btn.dataset.subjectId)) modal.classList.add('hidden');
-      });
-    });
-    modal.classList.remove('hidden');
-  }
-
 
   /* ---------- W1b comic avatar (device-local) ---------- */
   const avatarCtx = { src: null, cx: 0, cy: 0, side: 0, base: 0, result: null, drag: null };
@@ -3843,14 +3819,7 @@
     $('#switcher-modal')?.addEventListener('click', (e) => {
       if (e.target.id === 'switcher-modal') e.target.classList.add('hidden');
     });
-    $('#btn-subject-chip')?.addEventListener('click', openSubjectModal);
     wireComicAvatar();
-    $('#btn-close-subject')?.addEventListener('click', () => {
-      $('#subject-modal')?.classList.add('hidden');
-    });
-    $('#subject-modal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'subject-modal') e.target.classList.add('hidden');
-    });
     $('.logo')?.addEventListener('click', () => {
       showScreen('screen-landing');
       renderLanding();

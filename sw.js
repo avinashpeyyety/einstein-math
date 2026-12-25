@@ -1,10 +1,12 @@
 /* Einstein Math service worker — caches app shell + curriculum + panels for offline play */
-const CACHE = 'einstein-math-v2.9.0';
+const CACHE = 'einstein-math-v2.9.1';
 // W1b: on-device comic-avatar model (~40 MB) is cached on first use only, and kept across app versions
 const MODEL_CACHE = 'einstein-math-models-v1';
 // X2: subject packs (data/subjects/<id>.json). math is precached (default subject, offline after first visit);
 // any other pack is cached here on first use, served cache-first and refreshed in the background when online
 const PACK_CACHE = 'einstein-math-packs-v1';
+// Heavy slow-changing vendor libraries & narrated audio: cached lazily on first use and kept across app versions
+const VENDOR_CACHE = 'einstein-math-vendor-v1';
 const PRECACHE = [
   './',
   './index.html',
@@ -12,6 +14,23 @@ const PRECACHE = [
   './css/theme.css',
   './css/comic.css',
   './vendor/fonts/5431535aff_css2.css',
+  './vendor/fonts/042b255167_X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWs89Xg.woff2',
+  './vendor/fonts/2565db8a3e_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8.woff2',
+  './vendor/fonts/2a30139e9e_XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2',
+  './vendor/fonts/3cce17b1d9_XRXV3I6Li01BKofIOuaBTMnFcQIG.woff2',
+  './vendor/fonts/57f464a472_XRXV3I6Li01BKofINeaBTMnFcQ.woff2',
+  './vendor/fonts/582d545fbe_FeVQS0BTqb0h60ACH5FQ2J5hm25mww.woff2',
+  './vendor/fonts/6074d4556c_XRXV3I6Li01BKofIOOaBTMnFcQIG.woff2',
+  './vendor/fonts/6104823b96_XRXV3I6Li01BKofIMeaBTMnFcQIG.woff2',
+  './vendor/fonts/79a1a60a14_FeVQS0BTqb0h60ACH55Q2J5hm24.woff2',
+  './vendor/fonts/7d292ef0b1_FeVQS0BTqb0h60ACH5BQ2J5hm25mww.woff2',
+  './vendor/fonts/856c310c71_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8.woff2',
+  './vendor/fonts/9326b4c9bf_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8.woff2',
+  './vendor/fonts/a07c36cf8a_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8.woff2',
+  './vendor/fonts/a1bdbbe693_X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89Xg.woff2',
+  './vendor/fonts/add2d251bd_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8.woff2',
+  './vendor/fonts/b87346fdc7_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8.woff2',
+  './vendor/fonts/c57139b317_X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89Xg.woff2',
   './js/storage.js',
   './js/backup.js',
   './js/subjects.js',
@@ -27,7 +46,6 @@ const PRECACHE = [
   './assets/einstein-badge.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './assets/icons/icon.svg',
   './assets/panels/idle.png',
   './assets/panels/explain.png',
   './assets/panels/cheer.png',
@@ -49,7 +67,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE && k !== MODEL_CACHE && k !== PACK_CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && k !== MODEL_CACHE && k !== PACK_CACHE && k !== VENDOR_CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -79,9 +97,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Standalone portal assets (cosmos/*, data-lab/*) + vendored Three.js / PGlite WASM are lazy like the sims —
+  // Heavy slow-changing vendor libraries & narrated audio: lazy cache-first in long-lived VENDOR_CACHE.
+  // Handled BEFORE the generic /data-lab/ branch so audio is not swept into the versioned CACHE.
+  if (url.pathname.includes('/vendor/pglite/') || url.pathname.includes('/vendor/three/') || url.pathname.includes('/data-lab/audio/')) {
+    event.respondWith(
+      caches.open(VENDOR_CACHE).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res && res.ok) c.put(req, res.clone());
+        return res;
+      })))
+    );
+    return;
+  }
+
+  // Standalone portal assets (cosmos/*, data-lab/* except audio, dev-jokes/*) are lazy like the sims —
   // not precached; cache-first in this version's cache on first use, replaced on the next version.
-  if (isSpace || url.pathname.includes('/vendor/three/') || url.pathname.includes('/vendor/pglite/')) {
+  if (isSpace) {
     event.respondWith(
       caches.open(CACHE).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
         if (res && res.ok) c.put(req, res.clone());

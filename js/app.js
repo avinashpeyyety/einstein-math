@@ -599,12 +599,12 @@
         const x = ox + c * (cell + gap) + cell / 2;
         labels += `<text x="${x}" y="${oy + gh + 14}" text-anchor="middle" font-size="11" font-family="Bangers,Impact,sans-serif">${c + 1}</text>`;
       }
-      labels += `<text x="${pad + 4}" y="${oy - 4}" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">rows</text>`;
-      labels += `<text x="${ox + gw / 2}" y="${oy + gh + 26}" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">columns</text>`;
+      labels += `<text x="${pad + 4}" y="${oy - 4}" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">rows</text>`;
+      labels += `<text x="${ox + gw / 2}" y="${oy + gh + 26}" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">columns</text>`;
     }
     const aria = o.aria || o.caption || `${rows} by ${cols} unit square grid`;
     const cap = o.caption
-      ? `<div style="font-family:Comic Neue,cursive;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>`
+      ? `<div style="font-family:Nunito,sans-serif;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>`
       : '';
     // bump viewBox if column labels need space
     const vbH2 = o.labels ? oy + gh + pad + 28 : oy + gh + pad;
@@ -642,7 +642,7 @@
     const vbW = pad * 2 + o.labelW + o.width;
     const vbH = y - o.gap + pad;
     const aria = o.aria || o.caption || 'fraction bars';
-    const cap = o.caption ? `<div style="font-family:Comic Neue,cursive;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>` : '';
+    const cap = o.caption ? `<div style="font-family:Nunito,sans-serif;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>` : '';
     return `<div class="viz-box" role="img" aria-label="${aria}">
           <svg viewBox="0 0 ${vbW} ${vbH}" width="${Math.min(280, vbW)}" height="${Math.min(200, vbH)}" aria-hidden="true">${out}</svg>
           ${cap}
@@ -664,7 +664,7 @@
       out += `<text x="${X(pt.v)}" y="${y - 11}" text-anchor="middle" font-size="12" font-family="Bangers,Impact,sans-serif" fill="${pt.color || '#FF6B35'}">${pt.label}</text>`;
     });
     const aria = o.aria || o.caption || 'number line from 0 to 1';
-    const cap = o.caption ? `<div style="font-family:Comic Neue,cursive;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>` : '';
+    const cap = o.caption ? `<div style="font-family:Nunito,sans-serif;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>` : '';
     return `<div class="viz-box" role="img" aria-label="${aria}">
           <svg viewBox="0 0 280 66" width="280" height="66" aria-hidden="true">${out}</svg>
           ${cap}
@@ -699,7 +699,7 @@
     });
     const vbH = top + Math.max(1, o.lines.length) * rowH - 14;
     const aria = o.aria || o.caption || 'fraction number line';
-    const cap = o.caption ? `<div style="font-family:Comic Neue,cursive;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>` : '';
+    const cap = o.caption ? `<div style="font-family:Nunito,sans-serif;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>` : '';
     return `<div class="viz-box" role="img" aria-label="${aria}">
           <svg viewBox="0 0 280 ${vbH}" width="280" height="${vbH}" aria-hidden="true">${out}</svg>
           ${cap}
@@ -837,7 +837,7 @@
       H = 118;
     }
     const aria = o.aria || o.caption || 'geometry figure';
-    const cap = o.caption ? `<div style="font-family:Comic Neue,cursive;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>` : '';
+    const cap = o.caption ? `<div style="font-family:Nunito,sans-serif;font-size:0.95rem;margin-top:0.25rem;">${o.caption}</div>` : '';
     return `<div class="viz-box" role="img" aria-label="${aria}">
           <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${out}</svg>
           ${cap}
@@ -873,7 +873,7 @@
         <div class="viz-box" style="font-family:monospace;font-size:1.3rem;">
           <span style="color:#FF6B35;">¹</span><br>
           &nbsp;&nbsp;37<br>+ 25<br>────<br>&nbsp;&nbsp;&nbsp;2
-          <div style="margin-top:0.4rem;font-family:Comic Neue,cursive;font-size:1rem;">Ones: 7+5=12 &rarr; write 2, carry 1</div>
+          <div style="margin-top:0.4rem;font-family:Nunito,sans-serif;font-size:1rem;">Ones: 7+5=12 &rarr; write 2, carry 1</div>
         </div>`,
       'add-result': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.6rem;">
@@ -897,7 +897,7 @@
         <div class="viz-box"><div class="fraction-pie fourths"></div>1/4 — one fourth!</div>`,
       'compare-tens': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.5rem;">
-          73 &gt; 68<br><span style="font-family:Comic Neue,cursive;font-size:1rem;">7 tens beat 6 tens!</span>
+          73 &gt; 68<br><span style="font-family:Nunito,sans-serif;font-size:1rem;">7 tens beat 6 tens!</span>
         </div>`,
       'sub-borrow': `
         <div class="viz-box" style="font-family:monospace;font-size:1.3rem;">
@@ -1065,37 +1065,37 @@
       '3d-real': `
         <div class="viz-box">
           <div style="font-size:2rem;line-height:1.4;">⚽ sphere &nbsp; 🎲 cube &nbsp; 🍦 cone</div>
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">Ball · Die · Ice cream scoop!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">Ball · Die · Ice cream scoop!</div>
         </div>`,
       '3d-shapes': `
         <div class="viz-box">
           <svg viewBox="0 0 220 90" width="220" height="90" aria-hidden="true">
             <rect x="10" y="30" width="40" height="40" fill="#FF6B35" stroke="#1a1a1a" stroke-width="3"/>
-            <text x="30" y="85" text-anchor="middle" font-size="10" font-family="Comic Neue,cursive">2D</text>
+            <text x="30" y="85" text-anchor="middle" font-size="10" font-family="Nunito,sans-serif">2D</text>
             <path d="M80 55 L100 35 L140 35 L120 55 Z" fill="#4ECDC4" stroke="#1a1a1a" stroke-width="3"/>
             <path d="M80 55 L120 55 L120 75 L80 75 Z" fill="#45B7AA" stroke="#1a1a1a" stroke-width="3"/>
             <path d="M120 55 L140 35 L140 55 L120 75 Z" fill="#3AA89C" stroke="#1a1a1a" stroke-width="3"/>
-            <text x="110" y="85" text-anchor="middle" font-size="10" font-family="Comic Neue,cursive">3D cube</text>
+            <text x="110" y="85" text-anchor="middle" font-size="10" font-family="Nunito,sans-serif">3D cube</text>
             <circle cx="180" cy="50" r="22" fill="#FFE66D" stroke="#1a1a1a" stroke-width="3"/>
             <ellipse cx="180" cy="50" rx="22" ry="8" fill="none" stroke="#1a1a1a" stroke-width="2"/>
-            <text x="180" y="85" text-anchor="middle" font-size="10" font-family="Comic Neue,cursive">sphere</text>
+            <text x="180" y="85" text-anchor="middle" font-size="10" font-family="Nunito,sans-serif">sphere</text>
           </svg>
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">Flat = 2D · Solid = 3D (takes up space!)</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">Flat = 2D · Solid = 3D (takes up space!)</div>
         </div>`,
       'ab-pattern': `
         <div class="viz-box">
           <div style="font-size:1.6rem;">🔴 🟦 🔴 🟦 🔴 🟦 <span style="color:#FF6B35;">?</span></div>
-          <div style="font-family:Comic Neue,cursive;margin-top:0.35rem;">Core: AB · next = 🔴</div>
+          <div style="font-family:Nunito,sans-serif;margin-top:0.35rem;">Core: AB · next = 🔴</div>
         </div>`,
       'about-how-many': `
         <div class="viz-box">
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.4rem;">About how many?</div>
-          <div style="font-family:Comic Neue,cursive;">≈ 50 &nbsp;not&nbsp; 47</div>
+          <div style="font-family:Nunito,sans-serif;">≈ 50 &nbsp;not&nbsp; 47</div>
         </div>`,
       'annex-zero': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.4rem;">
           0.5 = 0.50
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;margin-top:0.3rem;">Annex zeros to align places!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;margin-top:0.3rem;">Annex zeros to align places!</div>
         </div>`,
       'area-vs-perim': `
         <div class="viz-box">
@@ -1105,7 +1105,7 @@
             <rect x="110" y="20" width="70" height="50" fill="none" stroke="#FF6B35" stroke-width="4" stroke-dasharray="6 3"/>
             <text x="145" y="50" text-anchor="middle" font-size="11" font-family="Bangers,Impact,sans-serif" fill="#FF6B35">PERIM</text>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">Inside vs around!</div>
+          <div style="font-family:Nunito,sans-serif;">Inside vs around!</div>
         </div>`,
       'bakery': `
         <div class="viz-box">
@@ -1119,8 +1119,8 @@
             <line x1="40" y1="50" x2="160" y2="35" stroke="#1a1a1a" stroke-width="3"/>
             <rect x="25" y="50" width="40" height="20" rx="3" fill="#FF6B35" stroke="#1a1a1a" stroke-width="2"/>
             <rect x="145" y="28" width="40" height="14" rx="3" fill="#FFE66D" stroke="#1a1a1a" stroke-width="2"/>
-            <text x="45" y="85" text-anchor="middle" font-size="10" font-family="Comic Neue,cursive">heavy ↓</text>
-            <text x="165" y="85" text-anchor="middle" font-size="10" font-family="Comic Neue,cursive">light ↑</text>
+            <text x="45" y="85" text-anchor="middle" font-size="10" font-family="Nunito,sans-serif">heavy ↓</text>
+            <text x="165" y="85" text-anchor="middle" font-size="10" font-family="Nunito,sans-serif">light ↑</text>
           </svg>
         </div>`,
       'bar-graph': `
@@ -1135,7 +1135,7 @@
             <text x="97" y="98" text-anchor="middle" font-size="10">B</text>
             <text x="137" y="98" text-anchor="middle" font-size="10">C</text>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">Taller bar = more!</div>
+          <div style="font-family:Nunito,sans-serif;">Taller bar = more!</div>
         </div>`,
       'bar-read': `
         <div class="viz-box">
@@ -1148,18 +1148,18 @@
             <rect x="50" y="35" width="30" height="40" fill="#FF6B35" stroke="#1a1a1a" stroke-width="2"/>
             <rect x="100" y="15" width="30" height="60" fill="#4ECDC4" stroke="#1a1a1a" stroke-width="2"/>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">Check the axis numbers!</div>
+          <div style="font-family:Nunito,sans-serif;">Check the axis numbers!</div>
         </div>`,
       'borrow': `
         <div class="viz-box" style="font-family:monospace;font-size:1.3rem;">
           Borrow: 1 ten → 10 ones
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;margin-top:0.3rem;">Regrouping, not stealing!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;margin-top:0.3rem;">Regrouping, not stealing!</div>
         </div>`,
       'carry': `
         <div class="viz-box" style="font-family:monospace;font-size:1.3rem;">
           <span style="color:#FF6B35;">¹</span><br>
           &nbsp;&nbsp;27<br>+ 18<br>────
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Carry keeps place value honest!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Carry keeps place value honest!</div>
         </div>`,
       'clock-230': `
         <div class="viz-box">
@@ -1178,7 +1178,7 @@
       'clock-count': `
         <div class="viz-box">
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;">2:00 → 2:05 → 2:10 → … → 2:30</div>
-          <div style="font-family:Comic Neue,cursive;">Count forward until the end!</div>
+          <div style="font-family:Nunito,sans-serif;">Count forward until the end!</div>
         </div>`,
       'clock-half': `
         <div class="viz-box">
@@ -1206,7 +1206,7 @@
             <span style="border:3px solid #1a1a1a;border-radius:50%;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:#C0C0C0;">5¢</span>
             <span style="border:3px solid #1a1a1a;border-radius:50%;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;background:#FFD700;">10¢</span>
           </div>
-          <div style="font-family:Comic Neue,cursive;margin-top:0.4rem;">Nickel=5 · Dime=10</div>
+          <div style="font-family:Nunito,sans-serif;margin-top:0.4rem;">Nickel=5 · Dime=10</div>
         </div>`,
       'compare-kids': `
         <div class="viz-box">
@@ -1216,7 +1216,7 @@
       'compare-teens': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.4rem;">
           14 vs 17
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Same tens? 7 ones &gt; 2 ones!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Same tens? 7 ones &gt; 2 ones!</div>
         </div>`,
       'compare-wp': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
@@ -1232,7 +1232,7 @@
             <circle cx="20" cy="120" r="4" fill="#FF6B35"/>
             <text x="28" y="135" font-size="10">(0,0)</text>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">First = x (right), second = y (up)</div>
+          <div style="font-family:Nunito,sans-serif;">First = x (right), second = y (up)</div>
         </div>`,
       'decimal-add': `
         <div class="viz-box" style="font-family:monospace;font-size:1.3rem;">
@@ -1241,7 +1241,7 @@
       'decimal-align': `
         <div class="viz-box" style="font-family:monospace;font-size:1.3rem;">
           &nbsp;1.25<br>+ 0.40<br>─────
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Line up the dots!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Line up the dots!</div>
         </div>`,
       'decimal-sub': `
         <div class="viz-box" style="font-family:monospace;font-size:1.3rem;">
@@ -1250,7 +1250,7 @@
       'div-check': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           24 ÷ 6 = 4<br>
-          <span style="font-family:Comic Neue,cursive;font-size:1rem;">Check: 4 × 6 = 24 ★</span>
+          <span style="font-family:Nunito,sans-serif;font-size:1rem;">Check: 4 × 6 = 24 ★</span>
         </div>`,
       'div-types': `
         <div class="viz-box">
@@ -1260,12 +1260,12 @@
       'divisibility': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           15 ÷ 5 = 3 R0 → divisible!
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">No remainder = divides evenly</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">No remainder = divides evenly</div>
         </div>`,
       'doubles': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.5rem;">
           6 + 6 = 12
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Same + same = double!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Same + same = double!</div>
         </div>`,
       'doubles-chart': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;">
@@ -1274,7 +1274,7 @@
       'elapsed': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           2:00 → 2:30 = 30 min
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Elapsed time!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Elapsed time!</div>
         </div>`,
       'eq-groups-wp': `
         <div class="viz-box">
@@ -1286,7 +1286,7 @@
       'estimate': `
         <div class="viz-box">
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">48 + 31 ≈ 50 + 30 = 80</div>
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">Round → add → quick check!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">Round → add → quick check!</div>
         </div>`,
       'fact-family': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;">
@@ -1303,7 +1303,7 @@
       'fluency-check': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           47+36 ≈ 50+40 = 90
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Estimate to check!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Estimate to check!</div>
         </div>`,
       'frac-set-ex': `
         <div class="viz-box">
@@ -1323,7 +1323,7 @@
               <div style="font-family:Bangers,Impact,sans-serif;">1/4</div>
             </div>
           </div>
-          <div style="font-family:Comic Neue,cursive;margin-top:0.3rem;">More splits = tinier pieces!</div>
+          <div style="font-family:Nunito,sans-serif;margin-top:0.3rem;">More splits = tinier pieces!</div>
         </div>`,
       'frac-sub-simp': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
@@ -1339,23 +1339,23 @@
         </div>`,
       'g4-wp': `
         <div class="viz-box">
-          <div style="font-family:Comic Neue,cursive;">Hidden steps?</div>
+          <div style="font-family:Nunito,sans-serif;">Hidden steps?</div>
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;">Multiply → then subtract leftovers</div>
         </div>`,
       'long-div': `
         <div class="viz-box" style="font-family:monospace;font-size:1.25rem;line-height:1.4;">
           &nbsp;&nbsp;&nbsp;28<br>3 ) 84<br>
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">3s in 8? 2… bring down 4…</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">3s in 8? 2… bring down 4…</div>
         </div>`,
       'long-mult': `
         <div class="viz-box" style="font-family:monospace;font-size:1.25rem;">
           &nbsp;&nbsp;23<br>×&nbsp;&nbsp;4<br>────<br>&nbsp;&nbsp;92
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">Ones, then tens — add partials!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">Ones, then tens — add partials!</div>
         </div>`,
       'ltr': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           12÷3×2 = 4×2 = 8
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Same level → left to right</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Same level → left to right</div>
         </div>`,
       'make-10': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
@@ -1368,7 +1368,7 @@
       'mixed-regroup': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           3 5/4 → 4 1/4
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Fraction ≥1? Regroup!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Fraction ≥1? Regroup!</div>
         </div>`,
       'mixed-sub': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.15rem;">
@@ -1384,7 +1384,7 @@
         </div>`,
       'money-wp': `
         <div class="viz-box">
-          <div style="font-family:Comic Neue,cursive;">Cost + cost → pay → change</div>
+          <div style="font-family:Nunito,sans-serif;">Cost + cost → pay → change</div>
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;margin-top:0.3rem;">Add costs · Subtract to get change</div>
         </div>`,
       'mult-clues': `
@@ -1398,15 +1398,15 @@
       'neither': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.5rem;">
           1 is NEITHER
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Not prime, not composite!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Not prime, not composite!</div>
         </div>`,
       'number-line-teens': `
         <div class="viz-box">
           <svg viewBox="0 0 280 50" width="280" height="50" aria-hidden="true">
             <line x1="10" y1="25" x2="270" y2="25" stroke="#1a1a1a" stroke-width="3"/>
-            <line x1="20" y1="18" x2="20" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="20" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">10</text><line x1="46" y1="18" x2="46" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="46" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">11</text><line x1="72" y1="18" x2="72" y2="32" stroke="#1a1a1a" stroke-width="2"/><circle cx="72" cy="25" r="5" fill="#4ECDC4" stroke="#1a1a1a" stroke-width="2"/><text x="72" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">12</text><line x1="98" y1="18" x2="98" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="98" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">13</text><line x1="124" y1="18" x2="124" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="124" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">14</text><line x1="150" y1="18" x2="150" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="150" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">15</text><line x1="176" y1="18" x2="176" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="176" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">16</text><line x1="202" y1="18" x2="202" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="202" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">17</text><line x1="228" y1="18" x2="228" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="228" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">18</text><line x1="254" y1="18" x2="254" y2="32" stroke="#1a1a1a" stroke-width="2"/><circle cx="254" cy="25" r="5" fill="#FF6B35" stroke="#1a1a1a" stroke-width="2"/><text x="254" y="46" text-anchor="middle" font-size="9" font-family="Comic Neue,cursive">19</text>
+            <line x1="20" y1="18" x2="20" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="20" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">10</text><line x1="46" y1="18" x2="46" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="46" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">11</text><line x1="72" y1="18" x2="72" y2="32" stroke="#1a1a1a" stroke-width="2"/><circle cx="72" cy="25" r="5" fill="#4ECDC4" stroke="#1a1a1a" stroke-width="2"/><text x="72" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">12</text><line x1="98" y1="18" x2="98" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="98" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">13</text><line x1="124" y1="18" x2="124" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="124" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">14</text><line x1="150" y1="18" x2="150" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="150" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">15</text><line x1="176" y1="18" x2="176" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="176" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">16</text><line x1="202" y1="18" x2="202" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="202" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">17</text><line x1="228" y1="18" x2="228" y2="32" stroke="#1a1a1a" stroke-width="2"/><text x="228" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">18</text><line x1="254" y1="18" x2="254" y2="32" stroke="#1a1a1a" stroke-width="2"/><circle cx="254" cy="25" r="5" fill="#FF6B35" stroke="#1a1a1a" stroke-width="2"/><text x="254" y="46" text-anchor="middle" font-size="9" font-family="Nunito,sans-serif">19</text>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">12 &lt; 19 — more ones wins!</div>
+          <div style="font-family:Nunito,sans-serif;">12 &lt; 19 — more ones wins!</div>
         </div>`,
       'partial-products': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.25rem;">
@@ -1415,14 +1415,14 @@
       'pemdas': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           3+(2×4) = 3+8 = 11
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">() first — not 20!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">() first — not 20!</div>
         </div>`,
       'perimeter': `
         <div class="viz-box">
           <svg viewBox="0 0 140 90" width="140" height="90" aria-hidden="true">
             <rect x="20" y="15" width="100" height="55" fill="#4ECDC4" stroke="#1a1a1a" stroke-width="3"/>
-            <text x="70" y="10" text-anchor="middle" font-size="11" font-family="Comic Neue,cursive">5</text>
-            <text x="8" y="48" font-size="11" font-family="Comic Neue,cursive">3</text>
+            <text x="70" y="10" text-anchor="middle" font-size="11" font-family="Nunito,sans-serif">5</text>
+            <text x="8" y="48" font-size="11" font-family="Nunito,sans-serif">3</text>
           </svg>
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;">Walk the outline!</div>
         </div>`,
@@ -1430,7 +1430,7 @@
         <div class="viz-box" style="text-align:left;display:inline-block;">
           <div>Dogs: 🐶🐶🐶 = 3</div>
           <div>Cats: 🐱🐱 = 2</div>
-          <div style="font-family:Comic Neue,cursive;margin-top:0.3rem;text-align:center;">Each picture = 1</div>
+          <div style="font-family:Nunito,sans-serif;margin-top:0.3rem;text-align:center;">Each picture = 1</div>
         </div>`,
       'plot-point': `
         <div class="viz-box">
@@ -1442,7 +1442,7 @@
             <circle cx="80" cy="80" r="6" fill="#FF6B35" stroke="#1a1a1a" stroke-width="2"/>
             <text x="88" y="76" font-size="12" font-family="Bangers,Impact,sans-serif">(3,2)</text>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">Right 3, up 2!</div>
+          <div style="font-family:Nunito,sans-serif;">Right 3, up 2!</div>
         </div>`,
       'primes': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;">
@@ -1461,12 +1461,12 @@
       'rect-perim': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           3+5+3+5 = 16
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Rectangle 3×5 around</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Rectangle 3×5 around</div>
         </div>`,
       'regroup-add': `
         <div class="viz-box" style="font-family:monospace;font-size:1.25rem;">
           <span style="color:#FF6B35;">¹</span><br>&nbsp;&nbsp;27<br>+ 18<br>────<br>&nbsp;&nbsp;45
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">7+8=15 → write 5, carry 1</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">7+8=15 → write 5, carry 1</div>
         </div>`,
       'regroup-sub': `
         <div class="viz-box" style="font-family:monospace;font-size:1.25rem;">
@@ -1489,48 +1489,48 @@
       'shape-ab': `
         <div class="viz-box">
           <div style="font-size:1.8rem;">⚪ ⬛ ⚪ ⬛ ⚪ <span style="color:#FF6B35;">?</span></div>
-          <div style="font-family:Comic Neue,cursive;">Circle, square… next is circle!</div>
+          <div style="font-family:Nunito,sans-serif;">Circle, square… next is circle!</div>
         </div>`,
       // X20 — ages 7–8 facts, missing factor, properties
       'facts-3s': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           3, 6, 9, 12, 15, 18 → 3×6=18
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">6 jumps of 3!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">6 jumps of 3!</div>
         </div>`,
       'double-double': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           4×7: 7 → 14 → 28
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Double, then double again!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Double, then double again!</div>
         </div>`,
       'five-plus-one': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           6×7 = 5×7 + 7 = 35 + 7 = 42
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Know 5s? Add one more group!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Know 5s? Add one more group!</div>
         </div>`,
       'nines-trick': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           9×6 = 10×6 − 6 = 54
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Ten groups, take one away. 5+4 = 9!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Ten groups, take one away. 5+4 = 9!</div>
         </div>`,
       'missing-factor': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.4rem;">
           24 ÷ 6 = ? &nbsp;⟷&nbsp; 6 × <span style="color:#FF6B35;">?</span> = 24
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Division hides a missing factor!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Division hides a missing factor!</div>
         </div>`,
       'fact-family-24': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.15rem;line-height:1.5;">
           6×4=24 · 4×6=24<br>24÷6=4 · 24÷4=6
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">One fact family, four facts!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">One fact family, four facts!</div>
         </div>`,
       'turn-around': `
         <div class="viz-box" style="font-size:0.8rem;">
           <div style="display:inline-grid;grid-template-columns:repeat(4,1.1em);gap:2px;margin:0 0.6rem;vertical-align:middle;"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div><span style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">=</span><div style="display:inline-grid;grid-template-columns:repeat(2,1.1em);gap:2px;margin:0 0.6rem;vertical-align:middle;"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">2×4 = 4×2 = 8. Turn it — same stars!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">2×4 = 4×2 = 8. Turn it — same stars!</div>
         </div>`,
       'break-apart': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.25rem;">
           7×6 = <span style="color:#4ECDC4;">5×6</span> + <span style="color:#FF6B35;">2×6</span> = 30 + 12 = 42
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Break a big fact into easy pieces!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Break a big fact into easy pieces!</div>
         </div>`,
       // X23 — ages 5–6 tens & ones (1.NBT)
       'tens-ones-34': `
@@ -1541,19 +1541,19 @@
       'compare-alligator': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.5rem;">
           52 <span style="color:#2ecc71;">&gt;</span> 25 &nbsp;·&nbsp; 25 <span style="color:#2ecc71;">&lt;</span> 52 &nbsp;·&nbsp; 40 = 40
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">🐊 The mouth opens to the bigger number. Tens first, then ones!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">🐊 The mouth opens to the bigger number. Tens first, then ones!</div>
         </div>`,
       'ten-more-34': `
         <div class="viz-box">
           <div class="place-blocks"><div class="place-block tens" style="min-width:1.6rem;">10</div><div class="place-block tens" style="min-width:1.6rem;">10</div><div class="place-block tens" style="min-width:1.6rem;">10</div><div class="place-block ones">● ● ● ●</div></div>
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">34 + one ten → <span style="color:#FF6B35;">4</span>4</div>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">10 more: tens go up, ones stay!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">10 more: tens go up, ones stay!</div>
         </div>`,
       'ten-less-34': `
         <div class="viz-box">
           <div class="place-blocks"><div class="place-block tens" style="min-width:1.6rem;">10</div><div class="place-block tens" style="min-width:1.6rem;">10</div><div class="place-block ones">● ● ● ●</div></div>
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">34 − one ten → <span style="color:#FF6B35;">2</span>4</div>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">10 less: tens go down, ones stay!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">10 less: tens go down, ones stay!</div>
         </div>`,
       'add-ones-23-4': `
         <div class="viz-box">
@@ -1563,26 +1563,26 @@
       'make-new-ten': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
           28 + 5 = 28 + <span style="color:#4ECDC4;">2</span> + <span style="color:#FF6B35;">3</span> = 30 + 3 = 33
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">10 ones make a NEW ten!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">10 ones make a NEW ten!</div>
         </div>`,
 
       // X28 — ages 7–8 add/sub within 1000, skip-count & expanded form, even/odd (2.NBT, 2.OA.3)
       'add-1000-regroup': `
         <div class="viz-box" style="font-family:monospace;font-size:1.25rem;">
           <span style="color:#FF6B35;">&nbsp;¹¹</span><br>&nbsp;&nbsp;456<br>+ 278<br>─────<br>&nbsp;&nbsp;734
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">Ones 6+8=14 → write 4, carry 1 · Tens 5+7+1=13 → write 3, carry 1 · Hundreds 4+2+1=7</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">Ones 6+8=14 → write 4, carry 1 · Tens 5+7+1=13 → write 3, carry 1 · Hundreds 4+2+1=7</div>
         </div>`,
       'sub-1000-borrow': `
         <div class="viz-box" style="font-family:monospace;font-size:1.25rem;">
           &nbsp;&nbsp;532<br>− 187<br>─────<br>&nbsp;&nbsp;345
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">Trade a ten: 12−7=5 · Trade a hundred: 12−8=4 · 4−1=3</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">Trade a ten: 12−7=5 · Trade a hundred: 12−8=4 · 4−1=3</div>
         </div>`,
       'skip-count-5-10-100': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;line-height:1.6;">
           5s: 5 · 10 · 15 · 20 · <span style="color:#FF6B35;">25</span><br>
           10s: 340 · 350 · 360 · <span style="color:#FF6B35;">370</span><br>
           100s: 200 · 300 · 400 · <span style="color:#FF6B35;">500</span>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">🦘 Hop by 10 → the tens change. Hop by 100 → the hundreds change!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">🦘 Hop by 10 → the tens change. Hop by 100 → the hundreds change!</div>
         </div>`,
       'expanded-482': `
         <div class="viz-box">
@@ -1597,13 +1597,13 @@
         <div class="viz-box" style="font-size:1.3rem;line-height:1.5;">
           <div>(●●) (●●) (●●) (●●) &nbsp;<span style="font-family:Bangers,Impact,sans-serif;">8 = EVEN</span></div>
           <div>(●●) (●●) (●●) <span style="color:#FF6B35;">●</span> &nbsp;<span style="font-family:Bangers,Impact,sans-serif;">7 = ODD</span></div>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Everyone has a partner → even. One left over → odd!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Everyone has a partner → even. One left over → odd!</div>
         </div>`,
       'even-doubles': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;line-height:1.5;">
           6 = 3 + 3 &nbsp;·&nbsp; 10 = 5 + 5 &nbsp;→ even<br>
           7 = 3 + 3 + <span style="color:#FF6B35;">1</span> &nbsp;→ odd
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Even numbers end in 0, 2, 4, 6 or 8!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Even numbers end in 0, 2, 4, 6 or 8!</div>
         </div>`,
 
       // X26 — ages 9–10 thousandths & rounding, powers of 10, multiply & divide decimals (5.NBT.1–4, 5.NBT.7)
@@ -1630,7 +1630,7 @@
             <text x="228" y="62" font-size="13" font-family="Bangers,Impact,sans-serif">4.3</text>
             <text x="150" y="18" font-size="13" fill="#FF6B35" font-family="Bangers,Impact,sans-serif">4.268</text>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">Past the halfway mark → rounds to <strong>4.3</strong></div>
+          <div style="font-family:Nunito,sans-serif;">Past the halfway mark → rounds to <strong>4.3</strong></div>
         </div>`,
       'pow10-shift': `
         <div class="viz-box" style="font-family:monospace;font-size:1.2rem;line-height:1.6;">
@@ -1638,14 +1638,14 @@
           × 10 &nbsp;&nbsp;→ &nbsp;&nbsp;36<br>
           × 100 &nbsp;→ &nbsp;360<br>
           × 1000 → 3600
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">⬅ Digits hop left one place per zero. ÷ makes them hop right ➡</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">⬅ Digits hop left one place per zero. ÷ makes them hop right ➡</div>
         </div>`,
       'pow10-exponents': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.25rem;line-height:1.6;">
           10¹ = 10<br>
           10² = 10 × 10 = 100<br>
           10³ = 10 × 10 × 10 = <span style="color:#FF6B35;">1000</span>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">The little number = how many zeros!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">The little number = how many zeros!</div>
         </div>`,
       'decimal-mult-grid': `
         <div class="viz-box">
@@ -1664,27 +1664,27 @@
             <rect x="5" y="5" width="100" height="100" fill="none" stroke="#333" stroke-width="2"/>
           </svg>
           <div style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;">0.3 × 0.2 = <span style="color:#FF6B35;">0.06</span></div>
-          <div style="font-family:Comic Neue,cursive;font-size:0.95rem;">The overlap is 6 of 100 tiny squares</div>
+          <div style="font-family:Nunito,sans-serif;font-size:0.95rem;">The overlap is 6 of 100 tiny squares</div>
         </div>`,
       'decimal-mult-places': `
         <div class="viz-box" style="font-family:monospace;font-size:1.2rem;line-height:1.5;">
           24 × 15 = 360<br>
           2.<span style="color:#FF6B35;">4</span> × 1.<span style="color:#FF6B35;">5</span> → 1 + 1 = 2 places<br>
           = 3.<span style="color:#FF6B35;">60</span> = 3.6
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Multiply like whole numbers, then count the decimal places!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Multiply like whole numbers, then count the decimal places!</div>
         </div>`,
       'decimal-div-share': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;line-height:1.5;">
           4.8 = 48 tenths<br>
           48 tenths ÷ 4 = 12 tenths each<br>
           4.8 ÷ 4 = <span style="color:#FF6B35;">1.2</span>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Check: 1.2 × 4 = 4.8 ★</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Check: 1.2 × 4 = 4.8 ★</div>
         </div>`,
       'decimal-div-halves': `
         <div class="viz-box" style="font-size:1.3rem;line-height:1.5;">
           <div>[◐◑] [◐◑] [◐◑]</div>
           <div style="font-family:Bangers,Impact,sans-serif;">3 wholes = 6 halves → 3 ÷ 0.5 = <span style="color:#FF6B35;">6</span></div>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Dividing by a number less than 1 makes it BIGGER!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Dividing by a number less than 1 makes it BIGGER!</div>
         </div>`,
 
       // X10 — ages 11–12 ratios, rates & percents (6.RP)
@@ -1699,7 +1699,7 @@
             <tr><th style="border:2px solid #1a1a1a;padding:4px 10px;">flour</th><td style="border:2px solid #1a1a1a;padding:4px 10px;">2</td><td style="border:2px solid #1a1a1a;padding:4px 10px;">4</td><td style="border:2px solid #1a1a1a;padding:4px 10px;">6</td></tr>
             <tr><th style="border:2px solid #1a1a1a;padding:4px 10px;">milk</th><td style="border:2px solid #1a1a1a;padding:4px 10px;">3</td><td style="border:2px solid #1a1a1a;padding:4px 10px;">6</td><td style="border:2px solid #1a1a1a;padding:4px 10px;">9</td></tr>
           </table>
-          <div style="font-family:Comic Neue,cursive;">× 2, × 3 … same ratio!</div>
+          <div style="font-family:Nunito,sans-serif;">× 2, × 3 … same ratio!</div>
         </div>`,
       'unit-rate-bar': `
         <div class="viz-box">
@@ -1710,7 +1710,7 @@
             <text x="43" y="31" text-anchor="middle" font-size="12" font-family="Bangers,Impact,sans-serif">40 mi</text>
             <text x="119" y="31" text-anchor="middle" font-size="12" font-family="Bangers,Impact,sans-serif">40 mi</text>
             <text x="195" y="31" text-anchor="middle" font-size="12" font-family="Bangers,Impact,sans-serif">40 mi</text>
-            <text x="120" y="55" text-anchor="middle" font-size="10" font-family="Comic Neue,cursive">hour 1 · hour 2 · hour 3</text>
+            <text x="120" y="55" text-anchor="middle" font-size="10" font-family="Nunito,sans-serif">hour 1 · hour 2 · hour 3</text>
           </svg>
           <div style="font-family:Bangers,Impact,sans-serif;">120 ÷ 3 = <span style="color:#FF6B35;">40 miles per hour</span></div>
         </div>`,
@@ -1718,7 +1718,7 @@
         <div class="viz-box" style="font-size:1.3rem;line-height:1.5;">
           <div>⭐⭐⭐⭐⭐⭐ = $3.00</div>
           <div style="font-family:Bangers,Impact,sans-serif;">$3.00 ÷ 6 = <span style="color:#FF6B35;">$0.50 each</span></div>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Lowest price for ONE = best deal</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Lowest price for ONE = best deal</div>
         </div>`,
       'percent-grid': `
         <div class="viz-box">
@@ -1743,7 +1743,7 @@
             <text x="90" y="28" text-anchor="middle" font-size="12" font-family="Bangers,Impact,sans-serif">20</text>
             <text x="147" y="28" text-anchor="middle" font-size="12" font-family="Bangers,Impact,sans-serif">20</text>
             <text x="204" y="28" text-anchor="middle" font-size="12" font-family="Bangers,Impact,sans-serif">20</text>
-            <text x="120" y="56" text-anchor="middle" font-size="10" font-family="Comic Neue,cursive">25% · 50% · 75% · 100% = 80</text>
+            <text x="120" y="56" text-anchor="middle" font-size="10" font-family="Nunito,sans-serif">25% · 50% · 75% · 100% = 80</text>
           </svg>
           <div style="font-family:Bangers,Impact,sans-serif;">25% of 80 = <span style="color:#FF6B35;">20</span></div>
         </div>`,
@@ -1752,7 +1752,7 @@
           10% of 70 = 70 ÷ 10 = 7<br>
           30% = 3 × 7 = <span style="color:#FF6B35;">21</span><br>
           50% = half of 70 = 35
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Find 10% first, then build!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Find 10% first, then build!</div>
         </div>`,
 
       // X10 cycle 2 — ages 11–12 negatives (6.NS.5–7) & one-step equations (6.EE.5–7)
@@ -1773,7 +1773,7 @@
             <text x="4" y="92" font-size="12" font-family="Bangers,Impact,sans-serif" fill="#3B82F6">−3°</text>
             <line x1="36" y1="88" x2="50" y2="88" stroke="#3B82F6" stroke-width="2"/>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">Below the 0 line = negative = colder</div>
+          <div style="font-family:Nunito,sans-serif;">Below the 0 line = negative = colder</div>
         </div>`,
       'abs-distance': `
         <div class="viz-box">
@@ -1802,7 +1802,7 @@
           x − 4 = 10<br>
           x − 4 <span style="color:#FF6B35;">+ 4</span> = 10 <span style="color:#FF6B35;">+ 4</span><br>
           x = <span style="color:#FF6B35;">14</span>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">+ undoes −, and − undoes +</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">+ undoes −, and − undoes +</div>
         </div>`,
       'eq-groups': `
         <div class="viz-box">
@@ -1814,7 +1814,7 @@
           x ÷ 5 = 6<br>
           x ÷ 5 <span style="color:#FF6B35;">× 5</span> = 6 <span style="color:#FF6B35;">× 5</span><br>
           x = <span style="color:#FF6B35;">30</span>
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">× undoes ÷, and ÷ undoes ×</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">× undoes ÷, and ÷ undoes ×</div>
         </div>`,
 
       // X21 — ages 7–8 area (3.MD) unit-square grids
@@ -1857,7 +1857,7 @@
       'frac-cd-multiples': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;line-height:1.6;">
           4 → 4, 8, <span style="color:#FF6B35;">12</span>, 16…<br/>6 → 6, <span style="color:#FF6B35;">12</span>, 18…
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">First match = least common denominator: <strong>12</strong></div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">First match = least common denominator: <strong>12</strong></div>
         </div>`,
       'frac-unlike-add': fractionBars({
         bars: [{ d: 6, n: 3, label: '1/2 = 3/6' }, { d: 6, n: 2, label: '1/3 = 2/6', color: '#FFE66D' }, { d: 6, n: 5, label: '= 5/6', color: '#7C5CFF' }],
@@ -1973,7 +1973,7 @@
       'tally': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.6rem;">
           |||| <span style="text-decoration:line-through;color:#FF6B35;">/</span> &nbsp;= 5
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Four sticks + diagonal = bundle of 5!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Four sticks + diagonal = bundle of 5!</div>
         </div>`,
       'teen-16': `
         <div class="viz-box">
@@ -1993,7 +1993,7 @@
             <div class="place-block tens">10</div>
             <div class="place-block ones">· · ·</div>
           </div>
-          <div style="font-family:Comic Neue,cursive;">Teens = ten + extras!</div>
+          <div style="font-family:Nunito,sans-serif;">Teens = ten + extras!</div>
         </div>`,
       'ten-friends': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.2rem;">
@@ -2006,12 +2006,12 @@
       'tens-rocket': `
         <div class="viz-box" style="font-size:1.3rem;">
           🚀10 🚀20 🚀30 🚀40…
-          <div style="font-family:Comic Neue,cursive;">Skip by 10s — fly!</div>
+          <div style="font-family:Nunito,sans-serif;">Skip by 10s — fly!</div>
         </div>`,
       'times-10': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.4rem;">
           7 × 10 = 70
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">×10 tacks on a zero!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">×10 tacks on a zero!</div>
         </div>`,
       'triangle-facts': `
         <div class="viz-box">
@@ -2021,7 +2021,7 @@
             <text x="40" y="90" text-anchor="middle" font-size="14" font-family="Bangers,Impact,sans-serif">2</text>
             <text x="120" y="90" text-anchor="middle" font-size="14" font-family="Bangers,Impact,sans-serif">6</text>
           </svg>
-          <div style="font-family:Comic Neue,cursive;">Fact-family triangle!</div>
+          <div style="font-family:Nunito,sans-serif;">Fact-family triangle!</div>
         </div>`,
       'two-step-ex': `
         <div class="viz-box" style="font-family:Bangers,Impact,sans-serif;font-size:1.3rem;">
@@ -2053,7 +2053,7 @@
       'weight-compare': `
         <div class="viz-box" style="font-size:1.5rem;">
           🍉 &gt; 🍎
-          <div style="font-family:Comic Neue,cursive;font-size:1rem;">Watermelon heavier than apple!</div>
+          <div style="font-family:Nunito,sans-serif;font-size:1rem;">Watermelon heavier than apple!</div>
         </div>`,
     };
     return map[key] || `<div class="viz-box">${escapeHtml(String(key))}</div>`;

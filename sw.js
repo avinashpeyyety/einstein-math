@@ -1,5 +1,5 @@
 /* Einstein Math service worker — caches app shell + curriculum + panels for offline play */
-const CACHE = 'einstein-math-v2.8.1';
+const CACHE = 'einstein-math-v2.8.2';
 // W1b: on-device comic-avatar model (~40 MB) is cached on first use only, and kept across app versions
 const MODEL_CACHE = 'einstein-math-models-v1';
 // X2: subject packs (data/subjects/<id>.json). math is precached (default subject, offline after first visit);
@@ -12,7 +12,6 @@ const PRECACHE = [
   './css/theme.css',
   './css/comic.css',
   './vendor/fonts/5431535aff_css2.css',
-  './vendor/fonts/3119145247_css2.css',
   './js/storage.js',
   './js/backup.js',
   './js/subjects.js',
@@ -25,7 +24,6 @@ const PRECACHE = [
   './js/arcade.js',
   './js/app.js',
   './data/subjects/math.json',
-  './assets/einstein.svg',
   './assets/einstein-badge.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
@@ -34,7 +32,6 @@ const PRECACHE = [
   './assets/panels/explain.png',
   './assets/panels/cheer.png',
   './assets/panels/think.png',
-  './assets/student/portrait.jpg',
   './assets/student/panels/think.png',
   './assets/student/panels/cheer.png',
   './assets/student/panels/explain.png',

@@ -612,7 +612,7 @@ function makeLabel(text, color = "#eef1f7") {
   canvas.height = 128;
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, 512, 128);
-  ctx.font = "700 42px DM Sans, system-ui, sans-serif";
+  ctx.font = "700 42px Nunito, system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   const w = Math.min(480, ctx.measureText(text).width + 48);

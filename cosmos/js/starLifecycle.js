@@ -202,7 +202,7 @@ function makeLabelSprite(text, color = "#e0f2fe") {
   canvas.height = 128;
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, 512, 128);
-  ctx.font = "600 42px 'DM Sans', system-ui, sans-serif";
+  ctx.font = "600 42px 'Nunito', system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "rgba(0,0,0,0.35)";
@@ -933,7 +933,7 @@ export function updateStarLifecycle(api, dt) {
       const canvas = api.label.material.map.image;
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, 512, 128);
-      ctx.font = "600 40px 'DM Sans', system-ui, sans-serif";
+      ctx.font = "600 40px 'Nunito', system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "rgba(0,0,0,0.4)";

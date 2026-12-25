@@ -4,23 +4,24 @@
 <link rel="stylesheet" href="../css/theme.css" />
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--atlas-font-body,'Nunito',sans-serif);background-color:var(--atlas-paper,#FAF3E3);background-image:radial-gradient(ellipse 80% 35% at 50% 0%,rgba(242,183,5,.16),transparent 65%),radial-gradient(circle,var(--atlas-halftone,rgba(30,32,51,.055)) 1px,transparent 1.1px);background-size:100% 100%,10px 10px;color:var(--atlas-ink,#1E2033);overflow-x:hidden}
-#stars{position:fixed;inset:0;z-index:-1}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:var(--atlas-font-body,'Nunito',sans-serif);background-color:var(--atlas-paper,#FAF3E3);background-image:radial-gradient(ellipse 80% 35% at 50% 0%,rgba(242,183,5,.16),transparent 65%),radial-gradient(circle,var(--atlas-halftone,rgba(30,32,51,.055)) 1px,transparent 1.1px);background-size:100% 100%,10px 10px;color:var(--atlas-ink,#1E2033)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
 .star{position:absolute;border-radius:50%;animation:tw 2s infinite alternate}
 @keyframes tw{from{opacity:.25}to{opacity:.9}}
 header{text-align:center;padding:20px 20px 16px;max-width:1060px;margin:0 auto}
 .nav-row{display:flex;justify-content:flex-start;margin-bottom:8px}
-.title-row{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.title-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;max-width:100%}
 .einstein-badge{width:44px;height:44px;flex-shrink:0;border-radius:50%;display:block}
-h1{font-family:var(--atlas-font-comic,'Bangers',Impact,sans-serif);letter-spacing:.04em;font-weight:400;font-size:clamp(2.2rem,6vw,3.4rem);margin:.15em 0;color:var(--atlas-ink,#1E2033);text-shadow:3px 3px 0 var(--atlas-gold,#F2B705)}
+h1{font-family:var(--atlas-font-comic,'Bangers',Impact,sans-serif);letter-spacing:.04em;font-weight:400;font-size:clamp(1.85rem,6vw,3.4rem);line-height:1.1;margin:.15em 0;max-width:100%;overflow-wrap:break-word;color:var(--atlas-ink,#1E2033);text-shadow:3px 3px 0 var(--atlas-gold,#F2B705)}
 .top{font-size:1.1rem;color:var(--atlas-muted,#5C6078);font-weight:700;margin-bottom:10px}
 button{font-family:var(--atlas-font-display,'Fredoka',sans-serif);font-size:1.05rem;border:2.5px solid var(--atlas-ink,#1E2033);border-radius:12px;padding:11px 22px;min-height:46px;cursor:pointer;margin:6px;font-weight:700;box-shadow:3px 3px 0 var(--atlas-ink,#1E2033);transition:transform .1s,box-shadow .1s}
 button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--atlas-ink,#1E2033)}
 button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--atlas-ink,#1E2033)}
 .all{background:var(--atlas-teal,#1E88A8);color:#fff}
 .stop{background:var(--atlas-err,#DC3545);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:16px 20px 44px;max-width:1160px;margin:auto}
-.card{border-radius:16px;padding:20px;color:var(--atlas-ink,#1E2033);text-align:center;transition:transform .2s,box-shadow .2s;border:2.5px solid var(--atlas-ink,#1E2033);box-shadow:4px 4px 0 var(--atlas-ink,#1E2033)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px;padding:16px 20px 44px;max-width:1160px;margin:auto}
+.card{min-width:0;border-radius:16px;padding:20px;color:var(--atlas-ink,#1E2033);text-align:center;transition:transform .2s,box-shadow .2s;border:2.5px solid var(--atlas-ink,#1E2033);box-shadow:4px 4px 0 var(--atlas-ink,#1E2033)}
 .card.active{transform:translate(-2px,-2px) scale(1.02);border-color:var(--atlas-math,#FF6B35);box-shadow:6px 6px 0 var(--atlas-ink,#1E2033),0 0 0 4px rgba(242,183,5,.35)}
 .card svg{width:100%;max-width:220px;height:165px;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}
@@ -34,6 +35,29 @@ button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--atlas-ink,
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .spin{animation:spin 8s linear infinite;transform-origin:center;transform-box:fill-box}
 @keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:768px){
+  header{padding:16px 14px 12px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;padding:12px 14px 36px}
+  .card{padding:16px}
+  .setup,.punch{font-size:1.15rem}
+}
+@media (max-width:560px){
+  header{padding:12px 12px 10px}
+  .nav-row{margin-bottom:10px}
+  .title-row{gap:8px}
+  .einstein-badge{width:36px;height:36px}
+  h1{font-size:clamp(1.6rem,7.2vw,2.1rem);text-shadow:2px 2px 0 var(--atlas-gold,#F2B705)}
+  .top{font-size:.98rem;margin-bottom:8px}
+  button{font-size:.95rem;padding:10px 14px;min-height:44px;margin:4px}
+  .grid{grid-template-columns:1fr;gap:14px;padding:10px 12px 32px}
+  .card{padding:16px 14px}
+  .card.active{transform:translate(-1px,-1px)}
+  .card svg{max-width:190px;height:140px}
+  .setup,.punch{font-size:1.1rem;min-height:0;margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .star,.card svg,.spin,.conf{animation:none!important}
+}
 </style></head><body><div id="stars"></div>
 <header><div class="nav-row"><a class="atlas-home-pill" href="../">← Mathletes</a></div><div class="title-row"><img src="../assets/einstein-badge.svg" alt="" aria-hidden="true" class="einstein-badge" width="44" height="44"><h1>🚀 Dev's Joke Galaxy 🪐</h1></div><div class="top">Tap a joke or press Play to hear it!</div>
 <button class="all" id="playAll">▶ Play All</button><button class="stop" id="stop">■ Stop</button></header>

@@ -959,7 +959,7 @@ function makeLabelSprite(text, color = "#eef1f7") {
   canvas.height = 64;
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, 256, 64);
-  ctx.font = "600 28px DM Sans, system-ui, sans-serif";
+  ctx.font = "600 28px Nunito, system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "rgba(0,0,0,0.35)";

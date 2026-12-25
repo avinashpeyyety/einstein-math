@@ -354,7 +354,7 @@ h2, h3 {
 }
 
 .choice {
-  font-family: 'Comic Neue', cursive;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   font-size: 1.1rem;
   font-weight: 700;
   text-align: left;
@@ -391,7 +391,7 @@ h2, h3 {
 }
 
 .fill-row input {
-  font-family: 'Comic Neue', cursive;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   font-size: 1.2rem;
   font-weight: 700;
   padding: 0.6rem 0.9rem;
@@ -643,7 +643,7 @@ h2, h3 {
   background: var(--panel);
   box-shadow: 2px 2px 0 var(--ink);
   cursor: pointer;
-  font-family: 'Comic Neue', cursive, sans-serif;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   font-weight: 700;
 }
 .user-chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
@@ -690,7 +690,7 @@ h2, h3 {
   background: var(--panel);
   box-shadow: 3px 3px 0 var(--ink);
   cursor: pointer;
-  font-family: 'Comic Neue', cursive, sans-serif;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
 }
 .track-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
@@ -729,7 +729,7 @@ h2, h3 {
   max-width: 320px;
   padding: 0.55rem 0.75rem;
   font-size: 1.1rem;
-  font-family: 'Comic Neue', cursive, sans-serif;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   font-weight: 700;
   border: 3px solid var(--ink);
   border-radius: 6px;
@@ -761,7 +761,7 @@ h2, h3 {
   box-shadow: 2px 2px 0 var(--ink);
   cursor: pointer;
   text-align: left;
-  font-family: 'Comic Neue', cursive, sans-serif;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   width: 100%;
 }
 .user-card:hover { background: var(--burst-cyan); }
@@ -784,7 +784,7 @@ h2, h3 {
   font-size: 1rem;
   color: var(--ink);
   text-shadow: none;
-  font-family: 'Comic Neue', cursive, sans-serif;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   font-weight: 700;
   opacity: 0.75;
   margin-left: 0.35rem;
@@ -811,18 +811,18 @@ h2, h3 {
 
 /* Mastery / review polish */
 .badge.review { background: var(--pink, #FF6B9D); color: #fff; }
-.badge.needs-review { background: #FFB347; color: #1a1a2e; }
+.badge.needs-review { background: #FFB347; color: var(--atlas-ink, #1E2033); }
 .unit-card.recommended { box-shadow: 6px 6px 0 rgba(255, 107, 53, 0.35); }
 .rec-pill {
   display: inline-block;
   font-size: 0.65rem;
   background: var(--cyan, #4ECDC4);
-  color: #1a1a2e;
+  color: var(--atlas-ink, #1E2033);
   padding: 0.15rem 0.45rem;
-  border: 2px solid var(--ink, #1a1a2e);
+  border: 2px solid var(--atlas-ink, #1E2033);
   border-radius: 999px;
   vertical-align: middle;
-  font-family: 'Comic Neue', cursive, sans-serif;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   font-weight: 700;
 }
 .strengthen-tag {
@@ -832,7 +832,7 @@ h2, h3 {
   font-weight: 700;
   color: #8B4513;
   background: #FFE66D;
-  border: 2px solid var(--ink, #1a1a2e);
+  border: 2px solid var(--atlas-ink, #1E2033);
   padding: 0.1rem 0.35rem;
   border-radius: 6px;
 }
@@ -852,7 +852,7 @@ h2, h3 {
 .parent-family-section {
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 4px dashed var(--ink, #1a1a2e);
+  border-top: 4px dashed var(--atlas-ink, #1E2033);
 }
 .parent-title { color: #2d3436; }
 .parent-lede {
@@ -861,8 +861,8 @@ h2, h3 {
   margin-bottom: 0.75rem;
 }
 .parent-card {
-  background: #fffdf7;
-  border: 3px solid var(--ink, #1a1a2e);
+  background: var(--atlas-surface, #FFFDF7);
+  border: 3px solid var(--atlas-ink, #1E2033);
   border-radius: 12px;
   padding: 1rem;
   box-shadow: 4px 4px 0 rgba(0,0,0,0.12);
@@ -1112,7 +1112,7 @@ h2, h3 {
   background: var(--cyan, #4ECDC4);
   box-shadow: 2px 2px 0 var(--ink);
   cursor: pointer;
-  font-family: 'Comic Neue', cursive, sans-serif;
+  font-family: var(--atlas-font-body, 'Nunito', system-ui, sans-serif);
   font-weight: 700;
 }
 .subject-chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
@@ -1153,7 +1153,7 @@ h2, h3 {
 .backup-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
 .backup-status { min-height: 1.2em; font-weight: 600; }
 .backup-landing { margin-top: 0.9rem; font-size: 0.95rem; }
-.backup-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #FFE66D; color: #1a1a1a; border: 3px solid #1a1a1a; border-radius: 10px; padding: 0.55rem 1rem; font-weight: 700; box-shadow: 4px 4px 0 #1a1a1a; z-index: 9999; }
+.backup-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--atlas-gold, #F2B705); color: var(--atlas-ink, #1E2033); border: 3px solid var(--atlas-ink, #1E2033); border-radius: 10px; padding: 0.55rem 1rem; font-weight: 700; box-shadow: var(--atlas-shadow, 4px 4px 0 #1E2033); z-index: 9999; }
 /* —— Comic photo avatar —— */
 .user-avatar.has-photo {
   background-size: cover;
@@ -1248,13 +1248,13 @@ h2, h3 {
 
 /* Space Lab (v2.5.0) — former Cosmos app cards */
 a.unit-card.space-card { display: block; color: inherit; text-decoration: none; }
-a.unit-card.space-card:focus-visible { outline: 4px solid #7C5CFF; outline-offset: 3px; }
+a.unit-card.space-card:focus-visible { outline: 4px solid var(--atlas-physics, #7C5CFF); outline-offset: 3px; }
 .space-card.space-soon { opacity: 0.85; cursor: default; }
 .space-card.space-soon:hover { transform: none; }
 .space-note { font-size: 0.82rem; font-style: italic; }
 .space-list a.badge.space-go { text-decoration: none; }
 .space-list .space-soon { opacity: 0.7; }
-.space-teaser { border-color: #7C5CFF; }
+.space-teaser { border-color: var(--atlas-physics, #7C5CFF); }
 
 /* Unified Labs Grid & Section Nav Highlight */
 .labs-grid {
@@ -1302,7 +1302,7 @@ a.unit-card.space-card:focus-visible { outline: 4px solid #7C5CFF; outline-offse
   gap: 3px;
   padding: 6px 8px;
   border-radius: 8px;
-  background: #FFFDF7;
+  background: var(--atlas-surface, #FFFDF7);
   border: 1px solid rgba(107, 79, 58, 0.25);
   font-size: 0.72rem;
   font-weight: 700;
@@ -1340,7 +1340,7 @@ a.unit-card.space-card:focus-visible { outline: 4px solid #7C5CFF; outline-offse
   padding: 3px 8px;
   border-radius: 999px;
   border: 1.5px solid rgba(107, 79, 58, 0.35);
-  background: #FFFDF7;
+  background: var(--atlas-surface, #FFFDF7);
   color: #3A3631;
   font-size: 0.72rem;
   font-weight: 700;
@@ -1412,7 +1412,7 @@ a.unit-card.space-card:focus-visible { outline: 4px solid #7C5CFF; outline-offse
 .dl-stat-badge {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #FFFDF7;
+  background: var(--atlas-surface, #FFFDF7);
   border: 1px solid rgba(107, 79, 58, 0.28);
   font-size: 0.78rem;
   color: #544B41;
@@ -1441,14 +1441,14 @@ a.unit-card.space-card:focus-visible { outline: 4px solid #7C5CFF; outline-offse
 }
 .dl-btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .dl-btn-quiet {
-  background: #FFFDF7;
+  background: var(--atlas-surface, #FFFDF7);
   color: #3A3631;
   border: 1.5px solid rgba(107, 79, 58, 0.35);
 }
 .dl-btn-quiet:hover { border-color: #E8892F; background: #EFE7D4; }
 
 .dl-mini-preview {
-  background: #FFFDF7;
+  background: var(--atlas-surface, #FFFDF7);
   border: 1.5px solid rgba(107, 79, 58, 0.3);
   border-radius: 12px;
   padding: 0.85rem;
@@ -1565,7 +1565,7 @@ a.unit-card.space-card:focus-visible { outline: 4px solid #7C5CFF; outline-offse
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid rgba(107, 79, 58, 0.28);
-  background: #FFFDF7;
+  background: var(--atlas-surface, #FFFDF7);
   color: #3A3631;
   font-size: 0.76rem;
   font-weight: 600;

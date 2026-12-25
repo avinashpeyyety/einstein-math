@@ -259,7 +259,7 @@ const ZenWorld = {
 
       // Lesson number or checkmark inside circle
       g.fillStyle = (done || active) ? '#FFFFFF' : P.sepia;
-      g.font = `700 ${compact ? 9.5 : 11}px "DM Sans", sans-serif`;
+      g.font = `700 ${compact ? 9.5 : 11}px "Nunito", sans-serif`;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       g.fillText(done ? '✓' : String(st.num), nx, cy + 0.5);
@@ -268,7 +268,7 @@ const ZenWorld = {
       if (!compact || active) {
         const labelX = compact ? Math.max(44, Math.min(w - 44, nx)) : nx;
         g.fillStyle = active ? P.ink : (done ? P.sage : P.muted);
-        g.font = `${active ? 700 : 600} 11px "DM Sans", sans-serif`;
+        g.font = `${active ? 700 : 600} 11px "Nunito", sans-serif`;
         g.textBaseline = 'alphabetic';
         g.fillText(compact ? `${st.num}. ${st.label}` : st.label, labelX, cy + r + 17);
       }
@@ -276,7 +276,7 @@ const ZenWorld = {
       // Small Quarantine note under Stage 4 (Track 1) when Python cleaner is active
       if (st.id === 'l4-python' && this._mastered['l4-python'] && !compact) {
         g.fillStyle = P.warn;
-        g.font = '600 9px "DM Sans", sans-serif';
+        g.font = '600 9px "Nunito", sans-serif';
         g.fillText('↳ Quarantine', nx, cy + r + 29);
       }
     });
@@ -298,7 +298,7 @@ const ZenWorld = {
 
   _label(g, x, y, txt, P) {
     g.fillStyle = P.sepia;
-    g.font = '600 11px "DM Sans", sans-serif';
+    g.font = '600 11px "Nunito", sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'alphabetic';
     g.fillText(txt, x, y);
@@ -382,7 +382,7 @@ const ZenWorld = {
       g.roundRect(tx, tableY, tw, hdrH, [8, 8, 0, 0]);
       g.fill();
       g.fillStyle = P.sepia;
-      g.font = `700 ${narrow ? 9.5 : 10.5}px "DM Sans", sans-serif`;
+      g.font = `700 ${narrow ? 9.5 : 10.5}px "Nunito", sans-serif`;
       g.textAlign = 'left';
       const headers = ['sku_code', 'category', 'unit_price', 'is_active'];
       headers.forEach((hdr, i) => g.fillText(hdr, colX[i], tableY + hdrH - 7));
@@ -519,7 +519,7 @@ const ZenWorld = {
         g.fillStyle = P.saffron;
         g.beginPath(); g.arc(cx, cy, 16, 0, Math.PI * 2); g.fill();
         g.fillStyle = '#fff';
-        g.font = '700 12px "DM Sans", sans-serif';
+        g.font = '700 12px "Nunito", sans-serif';
         g.fillText('✓', cx, cy + 4);
         this._label(g, cx, cy + 54, '1 Row per Store on Both Sides → Zero Fan-Out · Exact Variance Caught', P);
       }
@@ -659,7 +659,7 @@ const ZenWorld = {
     g.roundRect(x, y, w, h, 7);
     g.stroke();
     g.fillStyle = P.ink;
-    g.font = `600 ${fontSize}px "DM Sans", sans-serif`;
+    g.font = `600 ${fontSize}px "Nunito", sans-serif`;
     const lines = String(text).split('\n');
     lines.forEach((ln, idx) => {
       g.fillText(ln, x + w / 2, y + h / 2 + (idx - (lines.length - 1) / 2) * 14 + 4);
